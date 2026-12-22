@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Demo video thumbnail placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#040c1d"/>
+      <stop offset="55%" stop-color="#0a1e42"/>
+      <stop offset="100%" stop-color="#1b3a73"/>
+    </linearGradient>
+    <pattern id="lines" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#lines)"/>
+  <polygon points="0,330 800,250 800,450 0,450" fill="#9b111e" fill-opacity="0.16"/>
+  <rect x="24" y="24" width="128" height="28" rx="2" fill="#06132b" fill-opacity="0.85" stroke="#ffffff" stroke-opacity="0.3"/>
+  <text x="88" y="43" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6">DEMO VIDEO</text>
+</svg>

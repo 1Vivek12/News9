@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Demo Gorakhpur news placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#142f63"/>
+      <stop offset="100%" stop-color="#06132b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="670" cy="95" r="170" fill="#9b111e" fill-opacity="0.18"/>
+  <circle cx="140" cy="390" r="150" fill="#ffffff" fill-opacity="0.06"/>
+  <rect x="0" y="442" width="800" height="8" fill="#9b111e"/>
+  <g transform="translate(400, 215)" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">
+    <rect x="-92" y="-66" width="184" height="32" rx="2" fill="#9b111e"/>
+    <text x="0" y="-44" fill="#ffffff" font-size="14" font-weight="700" letter-spacing="2">GORAKHPUR DEMO</text>
+    <text x="0" y="10" fill="#ffffff" font-size="28" font-weight="700">Local Coverage</text>
+    <text x="0" y="42" fill="#dce2ec" font-size="16">Neutral Placeholder • 16:9</text>
+  </g>
+</svg>

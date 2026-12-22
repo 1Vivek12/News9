@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEWS9 – THE VOICE OF TRUTH | Homepage Layout Preview</title>
+  <meta
+    name="description"
+    content="Isolated NEWS9 – THE VOICE OF TRUTH homepage layout preview with clearly marked DEMO/SAMPLE content."
+  />
+  <link rel="stylesheet" href="news9-header-preview.css" />
+  <link rel="stylesheet" href="news9-nav-ticker.css" />
+  <link rel="stylesheet" href="news9-homepage.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">मुख्य सामग्री पर जाएँ</a>
+
+  <!-- =====================================================================
+       APPROVED MASTHEAD HEADER (Unchanged visual design & untouched assets)
+       ===================================================================== -->
+  <header class="news9-masthead" role="banner">
+    <p class="sr-only">NEWS9 – THE VOICE OF TRUTH</p>
+
+    <!-- DESKTOP & TABLET MASTHEAD (>= 768px) -->
+    <div class="news9-masthead__desktop">
+      <div class="news9-banner-shell">
+        <a
+          class="news9-masthead__link"
+          href="#home"
+          aria-label="NEWS9 – THE VOICE OF TRUTH home"
+        >
+          <div class="news9-banner-frame">
+            <img
+              class="news9-banner-frame__img"
+              src="../public/assets/brand/news9-original-banner.png"
+              alt="NEWS9 – THE VOICE OF TRUTH banner"
+              width="2000"
+              height="750"
+              loading="eager"
+              fetchpriority="high"
+              decoding="sync"
+            />
+          </div>
+        </a>
+      </div>
+
+      <div class="news9-masthead__bar" aria-hidden="true">
+        <div class="news9-masthead__bar-inner">
+          <span class="news9-masthead__divider"></span>
+          <p class="news9-masthead__brand-tag">THE VOICE OF TRUTH</p>
+          <span class="news9-masthead__divider"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOBILE MASTHEAD (< 768px) -->
+    <div class="news9-masthead__mobile">
+      <div class="news9-logo-shell">
+        <a
+          class="news9-masthead__link"
+          href="#home"
+          aria-label="NEWS9 – THE VOICE OF TRUTH home"
+        >
+          <div class="news9-logo-frame">
+            <img
+              class="news9-logo-frame__img"
+              src="../public/assets/brand/news9-logo.png"
+              alt="NEWS9 – THE VOICE OF TRUTH"
+              width="1536"
+              height="1024"
+              loading="eager"
+              fetchpriority="high"
+              decoding="sync"
+            />
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="news9-masthead__mobile-strip" aria-hidden="true">
+      <div class="news9-masthead__bar-inner">
+        <span class="news9-masthead__divider"></span>
+        <p class="news9-masthead__brand-tag">THE VOICE OF TRUTH</p>
+        <span class="news9-masthead__divider"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       APPROVED PRIMARY NAVIGATION BAR (Royal Navy Blue)
+       ===================================================================== -->
+  <nav class="news9-nav" aria-label="मुख्य नेविगेशन">
+    <div class="news9-nav__inner">
+      <ul class="news9-nav__list" lang="hi">
+        <li class="news9-nav__item">
+          <a class="news9-nav__link is-active" href="news9-homepage.html" data-nav-key="home" aria-current="page">होम</a>
+        </li>
+        <li class="news9-nav__item">
+          <a class="news9-nav__link" href="news9-category.html?cat=up" data-nav-key="up">उत्तर प्रदेश</a>
+        </li>
+        <li class="news9-nav__item">
+          <a class="news9-nav__link" href="news9-category.html?cat=gorakhpur" data-nav-key="gorakhpur">गोरखपुर</a>
+        </li>
+        <li class="news9-nav__item">
+          <a class="news9-nav__link" href="news9-category.html?cat=politics" data-nav-key="politics">राजनीति</a>
+        </li>
+        <li class="news9-nav__item">
+          <a class="news9-nav__link" href="news9-category.html?cat=india" data-nav-key="india">देश</a>
+        </li>
+        <li class="news9-nav__item">
+          <a class="news9-nav__link" href="news9-category.html?cat=world" data-nav-key="world">दुनिया</a>
+        </li>
+        <li class="news9-nav__item">
+          <a class="news9-nav__link" href="news9-category.html?cat=sports" data-nav-key="sports">खेल</a>
+        </li>
+        <li class="news9-nav__item">
+          <a class="news9-nav__link" href="news9-category.html?cat=entertainment" data-nav-key="entertainment">मनोरंजन</a>
+        </li>
+        <li class="news9-nav__item">
+          <a class="news9-nav__link" href="news9-category.html?cat=business" data-nav-key="business">बिजनेस</a>
+        </li>
+        <li class="news9-nav__item">
+          <a class="news9-nav__link" href="news9-category.html?cat=video" data-nav-key="video">वीडियो</a>
+        </li>
+        <li class="news9-nav__item news9-nav__item--live">
+          <a class="news9-nav__live-link" href="#live" data-nav-key="live" lang="en">
+            <span class="news9-live-dot" aria-hidden="true"></span>
+            NEWS9 LIVE
+          </a>
+        </li>
+      </ul>
+
+      <div class="news9-nav__mobile-bar">
+        <button
+          id="news9-menu-toggle"
+          class="news9-nav__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="news9-mobile-menu"
+          aria-label="नेविगेशन मेनू खोलें"
+        >
+          <span class="news9-nav__hamburger" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span lang="hi">मेनू</span>
+        </button>
+
+        <a class="news9-nav__live-link" href="#live" data-nav-key="live" lang="en">
+          <span class="news9-live-dot" aria-hidden="true"></span>
+          NEWS9 LIVE
+        </a>
+      </div>
+    </div>
+
+    <div id="news9-mobile-menu" class="news9-mobile-menu" lang="hi" hidden>
+      <ul class="news9-mobile-menu__list">
+        <li class="news9-mobile-menu__item">
+          <a class="news9-mobile-menu__link is-active" href="news9-homepage.html" data-nav-key="home" aria-current="page">होम</a>
+        </li>
+        <li class="news9-mobile-menu__item">
+          <a class="news9-mobile-menu__link" href="news9-category.html?cat=up" data-nav-key="up">उत्तर प्रदेश</a>
+        </li>
+        <li class="news9-mobile-menu__item">
+          <a class="news9-mobile-menu__link" href="news9-category.html?cat=gorakhpur" data-nav-key="gorakhpur">गोरखपुर</a>
+        </li>
+        <li class="news9-mobile-menu__item">
+          <a class="news9-mobile-menu__link" href="news9-category.html?cat=politics" data-nav-key="politics">राजनीति</a>
+        </li>
+        <li class="news9-mobile-menu__item">
+          <a class="news9-mobile-menu__link" href="news9-category.html?cat=india" data-nav-key="india">देश</a>
+        </li>
+        <li class="news9-mobile-menu__item">
+          <a class="news9-mobile-menu__link" href="news9-category.html?cat=world" data-nav-key="world">दुनिया</a>
+        </li>
+        <li class="news9-mobile-menu__item">
+          <a class="news9-mobile-menu__link" href="news9-category.html?cat=sports" data-nav-key="sports">खेल</a>
+        </li>
+        <li class="news9-mobile-menu__item">
+          <a class="news9-mobile-menu__link" href="news9-category.html?cat=entertainment" data-nav-key="entertainment">मनोरंजन</a>
+        </li>
+        <li class="news9-mobile-menu__item">
+          <a class="news9-mobile-menu__link" href="news9-category.html?cat=business" data-nav-key="business">बिजनेस</a>
+        </li>
+        <li class="news9-mobile-menu__item">
+          <a class="news9-mobile-menu__link" href="news9-category.html?cat=video" data-nav-key="video">वीडियो</a>
+        </li>
+        <li class="news9-mobile-menu__item">
+          <a class="news9-mobile-menu__link news9-mobile-menu__link--live" href="#live" data-nav-key="live" lang="en">
+            <span class="news9-live-dot" aria-hidden="true"></span>
+            NEWS9 LIVE
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       APPROVED BREAKING NEWS TICKER (Deep Red)
+       ===================================================================== -->
+  <section id="news9-ticker" class="news9-ticker" aria-label="Breaking news ticker">
+    <div class="news9-ticker__inner">
+      <div class="news9-ticker__label" lang="en">BREAKING NEWS</div>
+
+      <div class="news9-ticker__viewport" aria-live="off">
+        <div class="news9-ticker__track">
+          <ul class="news9-ticker__group" lang="hi">
+            <li class="news9-ticker__item">
+              <span class="news9-ticker__badge" lang="en">DEMO</span>
+              यह केवल ब्रेकिंग न्यूज़ टिकर का डेमो पाठ है — वास्तविक समाचार फ़ीड जुड़ने पर ताज़ा ख़बरें यहाँ प्रदर्शित होंगी।
+            </li>
+            <li class="news9-ticker__item">
+              <span class="news9-ticker__badge" lang="en">DEMO</span>
+              NEWS9 – THE VOICE OF TRUTH | परीक्षण संदेश: यह कोई वास्तविक समाचार नहीं है।
+            </li>
+            <li class="news9-ticker__item" lang="en">
+              <span class="news9-ticker__badge">DEMO</span>
+              Breaking headlines will appear here once the live NEWS9 feed is connected.
+            </li>
+          </ul>
+          <ul class="news9-ticker__group news9-ticker__group--clone" aria-hidden="true" lang="hi">
+            <li class="news9-ticker__item">
+              <span class="news9-ticker__badge" lang="en">DEMO</span>
+              यह केवल ब्रेकिंग न्यूज़ टिकर का डेमो पाठ है — वास्तविक समाचार फ़ीड जुड़ने पर ताज़ा ख़बरें यहाँ प्रदर्शित होंगी।
+            </li>
+            <li class="news9-ticker__item">
+              <span class="news9-ticker__badge" lang="en">DEMO</span>
+              NEWS9 – THE VOICE OF TRUTH | परीक्षण संदेश: यह कोई वास्तविक समाचार नहीं है।
+            </li>
+            <li class="news9-ticker__item" lang="en">
+              <span class="news9-ticker__badge">DEMO</span>
+              Breaking headlines will appear here once the live NEWS9 feed is connected.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="news9-ticker__controls">
+        <button
+          id="news9-ticker-toggle"
+          class="news9-ticker__btn"
+          type="button"
+          aria-pressed="false"
+          aria-label="ब्रेकिंग न्यूज़ टिकर रोकें"
+        >
+          <span id="news9-ticker-icon" aria-hidden="true">❚❚</span>
+          <span id="news9-ticker-label" class="news9-ticker__btn-label" lang="en">Pause</span>
+        </button>
+        <span id="news9-ticker-status" class="sr-only" aria-live="polite" lang="en">Ticker playing</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       STEP 5 — NEWS9 HOMEPAGE LAYOUT (DEMO / SAMPLE PREVIEW CONTENT ONLY)
+       ===================================================================== -->
+  <main id="main-content" class="news9-main">
+    <!-- Transparent DEMO / Preview Labelling Strip -->
+    <div class="news9-demo-bar" role="note" aria-label="डेमो प्रीव्यू सूचना">
+      <div class="news9-demo-bar__inner">
+        <span class="news9-demo-pill" lang="en">DEMO PREVIEW</span>
+        <span>
+          यह <strong>NEWS9 – THE VOICE OF TRUTH</strong> का आइसोलेटेड होमपेज लेआउट प्रीव्यू है।
+          सभी समाचार शीर्षक, समय और चित्र केवल <strong>SAMPLE / DEMO</strong> प्लेसहोल्डर हैं — कोई वास्तविक या लाइव समाचार प्रकाशित नहीं किया गया है।
+        </span>
+      </div>
+    </div>
+
+    <!-- PRIMARY EDITORIAL BAND: Section 1 (Lead News) + Section 2 (Latest News) + Section 8 (Desktop Sidebar) -->
+    <section id="home" class="news9-band news9-band--white" aria-labelledby="heading-lead">
+      <div class="news9-container">
+        <div class="news9-editorial-layout">
+          <!-- Main Editorial Feed Column -->
+          <div class="news9-editorial-main">
+            <!-- 1. Top Headlines / Lead News -->
+            <div class="news9-section-head">
+              <div class="news9-section-title-wrap">
+                <span class="news9-section-accent" aria-hidden="true"></span>
+                <div>
+                  <h2 id="heading-lead" class="news9-section-title">मुख्य समाचार</h2>
+                  <p class="news9-section-sub">प्रमुख खबर और दो सहयोगी डेमो कार्ड</p>
+                </div>
+              </div>
+              <span class="news9-demo-pill news9-demo-pill--red" lang="en">SAMPLE CONTENT</span>
+            </div>
+
+            <div class="news9-lead-grid">
+              <!-- Large Featured Lead Story -->
+              <article class="news9-lead">
+                <a class="news9-card-link" href="news9-article.html?slug=lead-demo-headline">
+                  <div class="news9-media">
+                    <img
+                      src="placeholders/lead-news.svg"
+                      alt="मुख्य समाचार के लिए तटस्थ डेमो प्लेसहोल्डर चित्र"
+                      width="1200"
+                      height="675"
+                      loading="eager"
+                    />
+                  </div>
+                  <div class="news9-lead__body">
+                    <div class="news9-meta">
+                      <span class="news9-kicker">मुख्य खबर</span>
+                      <span class="news9-sample-tag" lang="en">DEMO</span>
+                      <span class="news9-time">तिथि/समय: उदाहरण</span>
+                    </div>
+                    <h1 class="news9-lead__title">
+                      डेमो प्रमुख शीर्षक: NEWS9 होमपेज के मुख्य समाचार कार्ड का मानक हिंदी प्रारूप
+                    </h1>
+                    <p class="news9-lead__summary">
+                      यह एक नमूना सारांश है जो दर्शाता है कि वास्तविक संपादकीय फ़ीड जुड़ने पर मुख्य समाचार का
+                      शीर्षक, चित्र, श्रेणी लेबल और संक्षिप्त विवरण डेस्कटॉप तथा मोबाइल पर किस प्रकार संतुलित दिखेंगे।
+                    </p>
+                    <div class="news9-lead__byline">
+                      <span>स्रोत: डेमो प्लेसहोल्डर</span>
+                      <span aria-hidden="true">|</span>
+                      <span>श्रेणी: सामान्य उदाहरण</span>
+                    </div>
+                  </div>
+                </a>
+              </article>
+
+              <!-- Two Smaller Supporting News Cards -->
+              <div class="news9-lead-stack">
+                <article class="news9-card">
+                  <a class="news9-card-link" href="news9-article.html?slug=up-supporting-demo">
+                    <div class="news9-media">
+                      <img
+                        src="placeholders/uttar-pradesh.svg"
+                        alt="सहयोगी समाचार कार्ड के लिए डेमो प्लेसहोल्डर चित्र"
+                        width="800"
+                        height="450"
+                        loading="eager"
+                      />
+                    </div>
+                    <div class="news9-card__body">
+                      <div class="news9-meta">
+                        <span class="news9-kicker">उत्तर प्रदेश</span>
+                        <span class="news9-sample-tag" lang="en">DEMO</span>
+                      </div>
+                      <h3 class="news9-card__title">
+                        डेमो सहयोगी समाचार: राज्य स्तरीय प्रमुख अपडेट का नमूना शीर्षक
+                      </h3>
+                      <div class="news9-card__footer">
+                        <span class="news9-time">समय: डेमो प्लेसहोल्डर</span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
+
+                <article class="news9-card">
+                  <a class="news9-card-link" href="news9-article.html?slug=gorakhpur-supporting-demo">
+                    <div class="news9-media">
+                      <img
+                        src="placeholders/gorakhpur.svg"
+                        alt="गोरखपुर सहयोगी समाचार के लिए डेमो प्लेसहोल्डर चित्र"
+                        width="800"
+                        height="450"
+                        loading="eager"
+                      />
+                    </div>
+                    <div class="news9-card__body">
+                      <div class="news9-meta">
+                        <span class="news9-kicker">गोरखपुर</span>
+                        <span class="news9-sample-tag" lang="en">DEMO</span>
+                      </div>
+                      <h3 class="news9-card__title">
+                        डेमो सहयोगी समाचार: क्षेत्रीय कवरेज कार्ड के लिए नमूना स्थान
+                      </h3>
+                      <div class="news9-card__footer">
+                        <span class="news9-time">समय: डेमो प्लेसहोल्डर</span>
+                      </div>
+                    </div>
+                  </a>
+                </article>
+              </div>
+            </div>
+
+            <!-- 2. Latest News Feed (inside main column alongside desktop sidebar) -->
+            <section id="latest" class="news9-band news9-band--white" style="padding-bottom: 0;" aria-labelledby="heading-latest">
+              <div class="news9-section-head">
+                <div class="news9-section-title-wrap">
+                  <span class="news9-section-accent" aria-hidden="true"></span>
+                  <div>
+                    <h2 id="heading-latest" class="news9-section-title">ताज़ा ख़बरें</h2>
+                    <p class="news9-section-sub">लेटेस्ट न्यूज़ फ़ीड (सभी आइटम केवल DEMO हैं)</p>
+                  </div>
+                </div>
+                <a class="news9-section-more" href="news9-category.html?cat=india">और खबरें देखें</a>
+              </div>
+
+              <div class="news9-feed-list">
+                <article class="news9-feed-item">
+                  <a class="news9-media" href="news9-article.html?slug=india-news-demo-1" aria-label="डेमो ताज़ा खबर 1">
+                    <img src="placeholders/latest-news.svg" alt="ताज़ा खबर डेमो थंबनेल 1" width="800" height="450" loading="lazy" />
+                  </a>
+                  <div style="min-width: 0;">
+                    <a class="news9-card-link" href="news9-article.html?slug=india-news-demo-1">
+                      <div class="news9-meta">
+                        <span class="news9-kicker">देश</span>
+                        <span class="news9-sample-tag" lang="en">DEMO</span>
+                      </div>
+                      <h3 class="news9-feed__title">डेमो ताज़ा खबर 1: राष्ट्रीय समाचार फ़ीड के लिए नमूना शीर्षक पंक्ति</h3>
+                    </a>
+                    <div class="news9-feed__footer">
+                      <span class="news9-time">प्रकाशन समय: उदाहरण</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="news9-feed-item">
+                  <a class="news9-media" href="news9-article.html?slug=politics-feature-demo" aria-label="डेमो ताज़ा खबर 2">
+                    <img src="placeholders/latest-news.svg" alt="ताज़ा खबर डेमो थंबनेल 2" width="800" height="450" loading="lazy" />
+                  </a>
+                  <div style="min-width: 0;">
+                    <a class="news9-card-link" href="news9-article.html?slug=politics-feature-demo">
+                      <div class="news9-meta">
+                        <span class="news9-kicker">राजनीति</span>
+                        <span class="news9-sample-tag" lang="en">DEMO</span>
+                      </div>
+                      <h3 class="news9-feed__title">डेमो ताज़ा खबर 2: राजनीतिक समाचार कार्ड लेआउट का परीक्षण शीर्षक</h3>
+                    </a>
+                    <div class="news9-feed__footer">
+                      <span class="news9-time">प्रकाशन समय: उदाहरण</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="news9-feed-item">
+                  <a class="news9-media" href="news9-article.html?slug=gorakhpur-city-demo-1" aria-label="डेमो ताज़ा खबर 3">
+                    <img src="placeholders/latest-news.svg" alt="ताज़ा खबर डेमो थंबनेल 3" width="800" height="450" loading="lazy" />
+                  </a>
+                  <div style="min-width: 0;">
+                    <a class="news9-card-link" href="news9-article.html?slug=gorakhpur-city-demo-1">
+                      <div class="news9-meta">
+                        <span class="news9-kicker">गोरखपुर</span>
+                        <span class="news9-sample-tag" lang="en">DEMO</span>
+                      </div>
+                      <h3 class="news9-feed__title">डेमो ताज़ा खबर 3: स्थानीय समाचार अपडेट दिखाने हेतु नमूना सामग्री</h3>
+                    </a>
+                    <div class="news9-feed__footer">
+                      <span class="news9-time">प्रकाशन समय: उदाहरण</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="news9-feed-item">
+                  <a class="news9-media" href="news9-article.html?slug=business-news-demo-1" aria-label="डेमो ताज़ा खबर 4">
+                    <img src="placeholders/latest-news.svg" alt="ताज़ा खबर डेमो थंबनेल 4" width="800" height="450" loading="lazy" />
+                  </a>
+                  <div style="min-width: 0;">
+                    <a class="news9-card-link" href="news9-article.html?slug=business-news-demo-1">
+                      <div class="news9-meta">
+                        <span class="news9-kicker">बिजनेस</span>
+                        <span class="news9-sample-tag" lang="en">DEMO</span>
+                      </div>
+                      <h3 class="news9-feed__title">डेमो ताज़ा खबर 4: आर्थिक और बाज़ार अनुभाग के लिए नमूना पंक्ति</h3>
+                    </a>
+                    <div class="news9-feed__footer">
+                      <span class="news9-time">प्रकाशन समय: उदाहरण</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="news9-more-row">
+                <a class="news9-btn-primary" href="news9-category.html?cat=india">और खबरें देखें</a>
+              </div>
+            </section>
+          </div>
+
+          <!-- 8. Desktop Sidebar (Trending, Most Read, Popular Categories) -->
+          <aside class="news9-editorial-sidebar" aria-label="साइडबार समाचार और श्रेणियाँ">
+            <div class="news9-sidebar-stack">
+              <!-- Trending News -->
+              <div class="news9-widget news9-widget--accent">
+                <h2 class="news9-widget__title">
+                  <span>ट्रेंडिंग न्यूज़</span>
+                  <span class="news9-demo-pill news9-demo-pill--red" lang="en">DEMO</span>
+                </h2>
+                <ul class="news9-trending-list">
+                  <li class="news9-trending-item">
+                    <a class="news9-trending-link" href="news9-article.html?slug=lead-demo-headline">
+                      डेमो ट्रेंडिंग 1: लोकप्रिय विषय दिखाने हेतु नमूना शीर्षक
+                    </a>
+                    <span class="news9-time">समय: उदाहरण</span>
+                  </li>
+                  <li class="news9-trending-item">
+                    <a class="news9-trending-link" href="news9-article.html?slug=gorakhpur-supporting-demo">
+                      डेमो ट्रेंडिंग 2: क्षेत्रीय चर्चा अनुभाग का प्लेसहोल्डर
+                    </a>
+                    <span class="news9-time">समय: उदाहरण</span>
+                  </li>
+                  <li class="news9-trending-item">
+                    <a class="news9-trending-link" href="news9-article.html?slug=up-supporting-demo">
+                      डेमो ट्रेंडिंग 3: राज्य समाचार हाईलाइट हेतु नमूना पंक्ति
+                    </a>
+                    <span class="news9-time">समय: उदाहरण</span>
+                  </li>
+                  <li class="news9-trending-item">
+                    <a class="news9-trending-link" href="news9-article.html?slug=politics-feature-demo">
+                      डेमो ट्रेंडिंग 4: लाइव अपडेट जुड़ने पर यहाँ शीर्षक दिखेंगे
+                    </a>
+                    <span class="news9-time">समय: उदाहरण</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Most Read -->
+              <div class="news9-widget">
+                <h2 class="news9-widget__title">
+                  <span>सर्वाधिक पढ़ी गई</span>
+                  <span class="news9-sample-tag" lang="en">SAMPLE</span>
+                </h2>
+                <ol class="news9-mostread-list">
+                  <li class="news9-mostread-item">
+                    <span class="news9-rank" aria-hidden="true">01</span>
+                    <a class="news9-trending-link" href="news9-article.html?slug=lead-demo-headline">
+                      नमूना शीर्षक 01: सर्वाधिक पढ़ी गई ख़बरों की सूची
+                    </a>
+                  </li>
+                  <li class="news9-mostread-item">
+                    <span class="news9-rank" aria-hidden="true">02</span>
+                    <a class="news9-trending-link" href="news9-article.html?slug=gorakhpur-city-demo-1">
+                      नमूना शीर्षक 02: पाठक प्राथमिकता अनुभाग प्लेसहोल्डर
+                    </a>
+                  </li>
+                  <li class="news9-mostread-item">
+                    <span class="news9-rank" aria-hidden="true">03</span>
+                    <a class="news9-trending-link" href="news9-article.html?slug=up-news-demo-1">
+                      नमूना शीर्षक 03: प्रमुख विश्लेषण डेमो आइटम
+                    </a>
+                  </li>
+                  <li class="news9-mostread-item">
+                    <span class="news9-rank" aria-hidden="true">04</span>
+                    <a class="news9-trending-link" href="news9-article.html?slug=politics-related-demo-1">
+                      नमूना शीर्षक 04: विशेष रिपोर्ट स्थान (डेमो)
+                    </a>
+                  </li>
+                  <li class="news9-mostread-item">
+                    <span class="news9-rank" aria-hidden="true">05</span>
+                    <a class="news9-trending-link" href="news9-article.html?slug=business-news-demo-1">
+                      नमूना शीर्षक 05: संक्षिप्त डेमो सूचना कार्ड
+                    </a>
+                  </li>
+                </ol>
+              </div>
+
+              <!-- Popular Categories -->
+              <div class="news9-widget">
+                <h2 class="news9-widget__title"><span>लोकप्रिय श्रेणियाँ</span></h2>
+                <div class="news9-cat-pills">
+                  <a class="news9-cat-pill" href="news9-category.html?cat=gorakhpur">गोरखपुर</a>
+                  <a class="news9-cat-pill" href="news9-category.html?cat=up">उत्तर प्रदेश</a>
+                  <a class="news9-cat-pill" href="news9-category.html?cat=politics">राजनीति</a>
+                  <a class="news9-cat-pill" href="news9-category.html?cat=india">देश</a>
+                  <a class="news9-cat-pill" href="news9-category.html?cat=world">दुनिया</a>
+                  <a class="news9-cat-pill" href="news9-category.html?cat=sports">खेल</a>
+                  <a class="news9-cat-pill" href="news9-category.html?cat=entertainment">मनोरंजन</a>
+                  <a class="news9-cat-pill" href="news9-category.html?cat=business">बिजनेस</a>
+                  <a class="news9-cat-pill" href="news9-category.html?cat=video">वीडियो</a>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. GORAKHPUR NEWS (Dedicated Local Section) -->
+    <section id="gorakhpur" class="news9-band news9-band--navy-soft" aria-labelledby="heading-gorakhpur">
+      <div class="news9-container">
+        <div class="news9-section-head">
+          <div class="news9-section-title-wrap">
+            <span class="news9-section-accent" aria-hidden="true"></span>
+            <div>
+              <h2 id="heading-gorakhpur" class="news9-section-title">गोरखपुर समाचार</h2>
+              <p class="news9-section-sub">गोरखपुर और आसपास के क्षेत्रीय कवरेज के लिए समर्पित डेमो अनुभाग</p>
+            </div>
+          </div>
+          <a class="news9-section-more" href="news9-category.html?cat=gorakhpur">और खबरें देखें</a>
+        </div>
+
+        <div class="news9-region-chips" aria-label="गोरखपुर क्षेत्र लेबल (डेमो)">
+          <span class="news9-chip news9-chip--active">गोरखपुर शहर</span>
+          <span class="news9-chip">सहजनवां</span>
+          <span class="news9-chip">चौरी-चौरा</span>
+          <span class="news9-chip">कुशीनगर क्षेत्र</span>
+          <span class="news9-chip">देवरिया क्षेत्र</span>
+        </div>
+
+        <div class="news9-card-grid news9-card-grid--4">
+          <article class="news9-card">
+            <a class="news9-card-link" href="news9-article.html?slug=gorakhpur-city-demo-1">
+              <div class="news9-media">
+                <img src="placeholders/gorakhpur.svg" alt="गोरखपुर डेमो समाचार 1" width="800" height="450" loading="lazy" />
+              </div>
+              <div class="news9-card__body">
+                <div class="news9-meta">
+                  <span class="news9-kicker">गोरखपुर</span>
+                  <span class="news9-sample-tag" lang="en">DEMO</span>
+                </div>
+                <h3 class="news9-card__title">डेमो स्थानीय समाचार: गोरखपुर शहर अनुभाग का नमूना शीर्षक</h3>
+                <p class="news9-card__summary">वास्तविक स्थानीय रिपोर्ट जुड़ने पर संक्षिप्त सार यहाँ दिखाई देगा।</p>
+                <div class="news9-card__footer"><span class="news9-time">समय: उदाहरण</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="news9-card">
+            <a class="news9-card-link" href="news9-article.html?slug=gorakhpur-sahjanwa-demo-2">
+              <div class="news9-media">
+                <img src="placeholders/gorakhpur.svg" alt="गोरखपुर डेमो समाचार 2" width="800" height="450" loading="lazy" />
+              </div>
+              <div class="news9-card__body">
+                <div class="news9-meta">
+                  <span class="news9-kicker">सहजनवां</span>
+                  <span class="news9-sample-tag" lang="en">DEMO</span>
+                </div>
+                <h3 class="news9-card__title">डेमो स्थानीय समाचार: सहजनवां क्षेत्र कवरेज कार्ड</h3>
+                <p class="news9-card__summary">क्षेत्रीय समाचारों के लिए एकसमान 16:9 कार्ड लेआउट।</p>
+                <div class="news9-card__footer"><span class="news9-time">समय: उदाहरण</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="news9-card">
+            <a class="news9-card-link" href="news9-article.html?slug=gorakhpur-chauri-chaura-demo-3">
+              <div class="news9-media">
+                <img src="placeholders/gorakhpur.svg" alt="गोरखपुर डेमो समाचार 3" width="800" height="450" loading="lazy" />
+              </div>
+              <div class="news9-card__body">
+                <div class="news9-meta">
+                  <span class="news9-kicker">चौरी-चौरा</span>
+                  <span class="news9-sample-tag" lang="en">DEMO</span>
+                </div>
+                <h3 class="news9-card__title">डेमो स्थानीय समाचार: चौरी-चौरा अपडेट प्लेसहोल्डर</h3>
+                <p class="news9-card__summary">यह केवल परीक्षण सामग्री है; कोई वास्तविक घटना वर्णित नहीं है।</p>
+                <div class="news9-card__footer"><span class="news9-time">समय: उदाहरण</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="news9-card">
+            <a class="news9-card-link" href="news9-article.html?slug=gorakhpur-purvanchal-demo-4">
+              <div class="news9-media">
+                <img src="placeholders/gorakhpur.svg" alt="गोरखपुर डेमो समाचार 4" width="800" height="450" loading="lazy" />
+              </div>
+              <div class="news9-card__body">
+                <div class="news9-meta">
+                  <span class="news9-kicker">पूर्वांचल</span>
+                  <span class="news9-sample-tag" lang="en">DEMO</span>
+                </div>
+                <h3 class="news9-card__title">डेमो क्षेत्रीय समाचार: आसपास के ज़िलों की नमूना ख़बर</h3>
+                <p class="news9-card__summary">मोबाइल और डेस्कटॉप स्क्रीन के लिए रिस्पॉन्सिव कार्ड ग्रिड।</p>
+                <div class="news9-card__footer"><span class="news9-time">समय: उदाहरण</span></div>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. UTTAR PRADESH NEWS -->
+    <section id="up" class="news9-band news9-band--white" aria-labelledby="heading-up">
+      <div class="news9-container">
+        <div class="news9-section-head">
+          <div class="news9-section-title-wrap">
+            <span class="news9-section-accent" aria-hidden="true"></span>
+            <div>
+              <h2 id="heading-up" class="news9-section-title">उत्तर प्रदेश समाचार</h2>
+              <p class="news9-section-sub">प्रदेश स्तरीय समाचारों का रिस्पॉन्सिव ग्रिड (DEMO प्लेसहोल्डर)</p>
+            </div>
+          </div>
+          <a class="news9-section-more" href="news9-category.html?cat=up">और खबरें देखें</a>
+        </div>
+
+        <div class="news9-card-grid news9-card-grid--3">
+          <article class="news9-card">
+            <a class="news9-card-link" href="news9-article.html?slug=up-news-demo-1">
+              <div class="news9-media">
+                <img src="placeholders/uttar-pradesh.svg" alt="उत्तर प्रदेश डेमो समाचार 1" width="800" height="450" loading="lazy" />
+              </div>
+              <div class="news9-card__body">
+                <div class="news9-meta">
+                  <span class="news9-kicker">उत्तर प्रदेश</span>
+                  <span class="news9-sample-tag" lang="en">DEMO</span>
+                </div>
+                <h3 class="news9-card__title">डेमो यूपी समाचार 1: प्रमुख राज्य स्तरीय रिपोर्ट का नमूना स्थान</h3>
+                <p class="news9-card__summary">यहाँ भविष्य में संपादकीय टीम द्वारा सत्यापित प्रदेश समाचार प्रदर्शित होंगे।</p>
+                <div class="news9-card__footer"><span class="news9-time">समय: उदाहरण</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="news9-card">
+            <a class="news9-card-link" href="news9-article.html?slug=up-news-demo-2">
+              <div class="news9-media">
+                <img src="placeholders/uttar-pradesh.svg" alt="उत्तर प्रदेश डेमो समाचार 2" width="800" height="450" loading="lazy" />
+              </div>
+              <div class="news9-card__body">
+                <div class="news9-meta">
+                  <span class="news9-kicker">उत्तर प्रदेश</span>
+                  <span class="news9-sample-tag" lang="en">DEMO</span>
+                </div>
+                <h3 class="news9-card__title">डेमो यूपी समाचार 2: शिक्षा, प्रशासन और जनहित कार्ड प्रारूप</h3>
+                <p class="news9-card__summary">सभी शीर्षक स्पष्ट रूप से नमूना लेआउट परीक्षण हेतु बनाए गए हैं।</p>
+                <div class="news9-card__footer"><span class="news9-time">समय: उदाहरण</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="news9-card">
+            <a class="news9-card-link" href="news9-article.html?slug=up-news-demo-3">
+              <div class="news9-media">
+                <img src="placeholders/uttar-pradesh.svg" alt="उत्तर प्रदेश डेमो समाचार 3" width="800" height="450" loading="lazy" />
+              </div>
+              <div class="news9-card__body">
+                <div class="news9-meta">
+                  <span class="news9-kicker">उत्तर प्रदेश</span>
+                  <span class="news9-sample-tag" lang="en">DEMO</span>
+                </div>
+                <h3 class="news9-card__title">डेमो यूपी समाचार 3: बुनियादी ढाँचा और विकास अनुभाग प्लेसहोल्डर</h3>
+                <p class="news9-card__summary">स्वच्छ कार्ड स्पेसिंग और संतुलित हिंदी टाइपोग्राफी का उदाहरण।</p>
+                <div class="news9-card__footer"><span class="news9-time">समय: उदाहरण</span></div>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. POLITICAL NEWS (Feature Story + Related List) -->
+    <section id="politics" class="news9-band news9-band--surface" aria-labelledby="heading-politics">
+      <div class="news9-container">
+        <div class="news9-section-head">
+          <div class="news9-section-title-wrap">
+            <span class="news9-section-accent" aria-hidden="true"></span>
+            <div>
+              <h2 id="heading-politics" class="news9-section-title">राजनीति</h2>
+              <p class="news9-section-sub">प्रमुख राजनीतिक कहानी और संबंधित डेमो शीर्षक</p>
+            </div>
+          </div>
+          <a class="news9-section-more" href="news9-category.html?cat=politics">और खबरें देखें</a>
+        </div>
+
+        <div class="news9-politics-grid">
+          <article class="news9-card">
+            <a class="news9-card-link" href="news9-article.html?slug=politics-feature-demo">
+              <div class="news9-media">
+                <img src="placeholders/politics.svg" alt="राजनीति मुख्य डेमो समाचार चित्र" width="800" height="450" loading="lazy" />
+              </div>
+              <div class="news9-card__body">
+                <div class="news9-meta">
+                  <span class="news9-kicker">राजनीति</span>
+                  <span class="news9-sample-tag" lang="en">DEMO FEATURE</span>
+                </div>
+                <h3 class="news9-card__title" style="font-size: 1.3rem;">
+                  डेमो राजनीतिक फ़ीचर: प्रमुख समाचार विश्लेषण के लिए विस्तृत कार्ड प्रारूप
+                </h3>
+                <p class="news9-card__summary">
+                  यह तटस्थ प्लेसहोल्डर कार्ड है। किसी भी वास्तविक व्यक्ति, दल या चुनाव से संबंधित कोई काल्पनिक दावा इसमें शामिल नहीं है।
+                </p>
+                <div class="news9-card__footer"><span class="news9-time">प्रकाशन समय: उदाहरण</span></div>
+              </div>
+            </a>
+          </article>
+
+          <ul class="news9-related-list" aria-label="संबंधित डेमो राजनीतिक खबरें">
+            <li class="news9-related-item">
+              <a class="news9-card-link" href="news9-article.html?slug=politics-related-demo-1">
+                <div class="news9-meta">
+                  <span class="news9-kicker">राजनीति</span>
+                  <span class="news9-sample-tag" lang="en">DEMO</span>
+                </div>
+                <h3 class="news9-card__title">संबंधित डेमो खबर 1: विधानसभा सत्र कवरेज स्थान</h3>
+                <span class="news9-time">समय: उदाहरण</span>
+              </a>
+            </li>
+            <li class="news9-related-item">
+              <a class="news9-card-link" href="news9-article.html?slug=politics-related-demo-2">
+                <div class="news9-meta">
+                  <span class="news9-kicker">राजनीति</span>
+                  <span class="news9-sample-tag" lang="en">DEMO</span>
+                </div>
+                <h3 class="news9-card__title">संबंधित डेमो खबर 2: नीतिगत चर्चा एवं विश्लेषण प्लेसहोल्डर</h3>
+                <span class="news9-time">समय: उदाहरण</span>
+              </a>
+            </li>
+            <li class="news9-related-item">
+              <a class="news9-card-link" href="news9-article.html?slug=politics-related-demo-3">
+                <div class="news9-meta">
+                  <span class="news9-kicker">राजनीति</span>
+                  <span class="news9-sample-tag" lang="en">DEMO</span>
+                </div>
+                <h3 class="news9-card__title">संबंधित डेमो खबर 3: राष्ट्रीय राजनीतिक डेस्क नमूना शीर्षक</h3>
+                <span class="news9-time">समय: उदाहरण</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. VIDEO NEWS (Royal Navy Broadcast Band — No Random Embeds) -->
+    <section id="video" class="news9-band news9-band--navy-dark" aria-labelledby="heading-video">
+      <div class="news9-container">
+        <div class="news9-section-head news9-section-head--dark">
+          <div class="news9-section-title-wrap">
+            <span class="news9-section-accent" aria-hidden="true"></span>
+            <div>
+              <h2 id="heading-video" class="news9-section-title">वीडियो न्यूज़</h2>
+              <p class="news9-section-sub">यूट्यूब-स्टाइल वीडियो कार्ड लेआउट — कोई बाहरी वीडियो एम्बेड नहीं</p>
+            </div>
+          </div>
+          <a class="news9-section-more" href="news9-category.html?cat=video">सभी वीडियो देखें</a>
+        </div>
+
+        <!-- NEWS9 LIVE Anchor Slot -->
+        <div id="live" class="news9-live-slot">
+          <div class="news9-live-slot__left">
+            <span class="news9-live-badge" lang="en">
+              <span class="news9-live-dot" aria-hidden="true"></span>
+              NEWS9 LIVE
+            </span>
+            <p class="news9-live-slot__text">
+              लाइव ब्रॉडकास्ट स्लॉट (डेमो): वास्तविक लाइव स्ट्रीम लिंक अगले चरण में यहाँ जोड़ा जाएगा।
+            </p>
+          </div>
+          <a class="news9-section-more" style="border-color: rgba(255,255,255,0.45); background: transparent; color: #fff;" href="#demo-live" data-demo-action="live">
+            लाइव प्रीव्यू सूचना
+          </a>
+        </div>
+
+        <div class="news9-video-grid">
+          <article class="news9-video-card">
+            <a class="news9-card-link" href="news9-article.html?slug=video-bulletin-demo-1">
+              <div class="news9-media">
+                <img src="placeholders/video-thumb.svg" alt="डेमो वीडियो थंबनेल 1" width="800" height="450" loading="lazy" />
+                <span class="news9-play-overlay" aria-hidden="true">
+                  <span class="news9-play-btn"><span class="news9-play-triangle"></span></span>
+                </span>
+                <span class="news9-duration">00:00</span>
+              </div>
+              <div class="news9-video__body">
+                <h3 class="news9-video__title">डेमो वीडियो 1: प्रमुख बुलेटिन थंबनेल कार्ड प्रारूप</h3>
+                <div class="news9-video__meta">
+                  <span class="news9-demo-pill news9-demo-pill--light" lang="en">SAMPLE</span>
+                  <span>अवधि: प्लेसहोल्डर</span>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <article class="news9-video-card">
+            <a class="news9-card-link" href="news9-article.html?slug=video-gorakhpur-demo-2">
+              <div class="news9-media">
+                <img src="placeholders/video-thumb.svg" alt="डेमो वीडियो थंबनेल 2" width="800" height="450" loading="lazy" />
+                <span class="news9-play-overlay" aria-hidden="true">
+                  <span class="news9-play-btn"><span class="news9-play-triangle"></span></span>
+                </span>
+                <span class="news9-duration">00:00</span>
+              </div>
+              <div class="news9-video__body">
+                <h3 class="news9-video__title">डेमो वीडियो 2: गोरखपुर ग्राउंड रिपोर्ट स्लॉट</h3>
+                <div class="news9-video__meta">
+                  <span class="news9-demo-pill news9-demo-pill--light" lang="en">SAMPLE</span>
+                  <span>अवधि: प्लेसहोल्डर</span>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <article class="news9-video-card">
+            <a class="news9-card-link" href="news9-article.html?slug=video-analysis-demo-3">
+              <div class="news9-media">
+                <img src="placeholders/video-thumb.svg" alt="डेमो वीडियो थंबनेल 3" width="800" height="450" loading="lazy" />
+                <span class="news9-play-overlay" aria-hidden="true">
+                  <span class="news9-play-btn"><span class="news9-play-triangle"></span></span>
+                </span>
+                <span class="news9-duration">00:00</span>
+              </div>
+              <div class="news9-video__body">
+                <h3 class="news9-video__title">डेमो वीडियो 3: विशेष चर्चा एवं विश्लेषण कार्ड</h3>
+                <div class="news9-video__meta">
+                  <span class="news9-demo-pill news9-demo-pill--light" lang="en">SAMPLE</span>
+                  <span>अवधि: प्लेसहोल्डर</span>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <article class="news9-video-card">
+            <a class="news9-card-link" href="news9-article.html?slug=video-sports-ent-demo-4">
+              <div class="news9-media">
+                <img src="placeholders/video-thumb.svg" alt="डेमो वीडियो थंबनेल 4" width="800" height="450" loading="lazy" />
+                <span class="news9-play-overlay" aria-hidden="true">
+                  <span class="news9-play-btn"><span class="news9-play-triangle"></span></span>
+                </span>
+                <span class="news9-duration">00:00</span>
+              </div>
+              <div class="news9-video__body">
+                <h3 class="news9-video__title">डेमो वीडियो 4: खेल व मनोरंजन वीडियो प्लेसहोल्डर</h3>
+                <div class="news9-video__meta">
+                  <span class="news9-demo-pill news9-demo-pill--light" lang="en">SAMPLE</span>
+                  <span>अवधि: प्लेसहोल्डर</span>
+                </div>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. OTHER CATEGORIES (देश, दुनिया, खेल, मनोरंजन, बिजनेस) -->
+    <section class="news9-band news9-band--surface" aria-label="अन्य समाचार श्रेणियाँ">
+      <div class="news9-container">
+        <div class="news9-section-head">
+          <div class="news9-section-title-wrap">
+            <span class="news9-section-accent" aria-hidden="true"></span>
+            <div>
+              <h2 class="news9-section-title">अन्य श्रेणियाँ</h2>
+              <p class="news9-section-sub">देश, दुनिया, खेल, मनोरंजन और बिजनेस के कॉम्पैक्ट कार्ड</p>
+            </div>
+          </div>
+          <span class="news9-sample-tag" lang="en">DEMO CARDS</span>
+        </div>
+
+        <div class="news9-categories-wrap">
+          <div class="news9-categories-row news9-categories-row--3">
+          <!-- देश -->
+          <section id="india" class="news9-cat-block" aria-labelledby="cat-india">
+            <div class="news9-cat-block__head">
+              <h3 id="cat-india" class="news9-cat-block__title">देश</h3>
+              <a class="news9-cat-block__link" href="news9-category.html?cat=india">और देखें</a>
+            </div>
+            <div class="news9-cat-cards">
+              <a class="news9-card-link" href="news9-article.html?slug=india-news-demo-1">
+                <div class="news9-media">
+                  <img src="placeholders/category-thumb.svg" alt="देश श्रेणी डेमो चित्र" width="800" height="450" loading="lazy" />
+                </div>
+                <p class="news9-compact-card__title" style="margin-top: 10px;">डेमो देश खबर 1: राष्ट्रीय समाचार शीर्षक प्लेसहोल्डर</p>
+              </a>
+              <article class="news9-compact-card">
+                <a class="news9-card-link" href="news9-article.html?slug=india-news-demo-2">
+                  <p class="news9-compact-card__title">डेमो देश खबर 2: संक्षिप्त नमूना पंक्ति</p>
+                  <span class="news9-time">समय: उदाहरण</span>
+                </a>
+              </article>
+            </div>
+          </section>
+
+          <!-- दुनिया -->
+          <section id="world" class="news9-cat-block" aria-labelledby="cat-world">
+            <div class="news9-cat-block__head">
+              <h3 id="cat-world" class="news9-cat-block__title">दुनिया</h3>
+              <a class="news9-cat-block__link" href="news9-category.html?cat=world">और देखें</a>
+            </div>
+            <div class="news9-cat-cards">
+              <a class="news9-card-link" href="news9-article.html?slug=world-news-demo-1">
+                <div class="news9-media">
+                  <img src="placeholders/category-thumb.svg" alt="दुनिया श्रेणी डेमो चित्र" width="800" height="450" loading="lazy" />
+                </div>
+                <p class="news9-compact-card__title" style="margin-top: 10px;">डेमो दुनिया खबर 1: अंतरराष्ट्रीय समाचार शीर्षक प्लेसहोल्डर</p>
+              </a>
+              <article class="news9-compact-card">
+                <a class="news9-card-link" href="news9-article.html?slug=world-news-demo-2">
+                  <p class="news9-compact-card__title">डेमो दुनिया खबर 2: संक्षिप्त नमूना पंक्ति</p>
+                  <span class="news9-time">समय: उदाहरण</span>
+                </a>
+              </article>
+            </div>
+          </section>
+
+          <!-- खेल -->
+          <section id="sports" class="news9-cat-block" aria-labelledby="cat-sports">
+            <div class="news9-cat-block__head">
+              <h3 id="cat-sports" class="news9-cat-block__title">खेल</h3>
+              <a class="news9-cat-block__link" href="news9-category.html?cat=sports">और देखें</a>
+            </div>
+            <div class="news9-cat-cards">
+              <a class="news9-card-link" href="news9-article.html?slug=sports-news-demo-1">
+                <div class="news9-media">
+                  <img src="placeholders/category-thumb.svg" alt="खेल श्रेणी डेमो चित्र" width="800" height="450" loading="lazy" />
+                </div>
+                <p class="news9-compact-card__title" style="margin-top: 10px;">डेमो खेल खबर 1: खेल समाचार शीर्षक प्लेसहोल्डर</p>
+              </a>
+              <article class="news9-compact-card">
+                <a class="news9-card-link" href="news9-article.html?slug=sports-news-demo-2">
+                  <p class="news9-compact-card__title">डेमो खेल खबर 2: संक्षिप्त नमूना पंक्ति</p>
+                  <span class="news9-time">समय: उदाहरण</span>
+                </a>
+              </article>
+            </div>
+          </section>
+          </div>
+
+          <div class="news9-categories-row news9-categories-row--2">
+          <!-- मनोरंजन -->
+          <section id="entertainment" class="news9-cat-block" aria-labelledby="cat-entertainment">
+            <div class="news9-cat-block__head">
+              <h3 id="cat-entertainment" class="news9-cat-block__title">मनोरंजन</h3>
+              <a class="news9-cat-block__link" href="news9-category.html?cat=entertainment">और देखें</a>
+            </div>
+            <div class="news9-cat-cards">
+              <a class="news9-card-link" href="news9-article.html?slug=entertainment-news-demo-1">
+                <div class="news9-media">
+                  <img src="placeholders/category-thumb.svg" alt="मनोरंजन श्रेणी डेमो चित्र" width="800" height="450" loading="lazy" />
+                </div>
+                <p class="news9-compact-card__title" style="margin-top: 10px;">डेमो मनोरंजन खबर 1: सिनेमा व संस्कृति प्लेसहोल्डर</p>
+              </a>
+              <article class="news9-compact-card">
+                <a class="news9-card-link" href="news9-article.html?slug=entertainment-news-demo-2">
+                  <p class="news9-compact-card__title">डेमो मनोरंजन खबर 2: संक्षिप्त नमूना पंक्ति</p>
+                  <span class="news9-time">समय: उदाहरण</span>
+                </a>
+              </article>
+            </div>
+          </section>
+
+          <!-- बिजनेस -->
+          <section id="business" class="news9-cat-block" aria-labelledby="cat-business">
+            <div class="news9-cat-block__head">
+              <h3 id="cat-business" class="news9-cat-block__title">बिजनेस</h3>
+              <a class="news9-cat-block__link" href="news9-category.html?cat=business">और देखें</a>
+            </div>
+            <div class="news9-cat-cards">
+              <a class="news9-card-link" href="news9-article.html?slug=business-news-demo-1">
+                <div class="news9-media">
+                  <img src="placeholders/category-thumb.svg" alt="बिजनेस श्रेणी डेमो चित्र" width="800" height="450" loading="lazy" />
+                </div>
+                <p class="news9-compact-card__title" style="margin-top: 10px;">डेमो बिजनेस खबर 1: व्यापार व अर्थव्यवस्था प्लेसहोल्डर</p>
+              </a>
+              <article class="news9-compact-card">
+                <a class="news9-card-link" href="news9-article.html?slug=business-news-demo-2">
+                  <p class="news9-compact-card__title">डेमो बिजनेस खबर 2: संक्षिप्त नमूना पंक्ति</p>
+                  <span class="news9-time">समय: उदाहरण</span>
+                </a>
+              </article>
+            </div>
+          </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       AUTHORITATIVE ROYAL NAVY FOOTER (Exact Unmodified NEWS9 Logo)
+       ===================================================================== -->
+  <footer class="news9-footer" role="contentinfo">
+    <div class="news9-footer__inner">
+      <div class="news9-footer__grid">
+        <div>
+          <div class="news9-footer__logo-card">
+            <div class="news9-footer__logo-frame">
+              <img
+                class="news9-footer__logo-img"
+                src="../public/assets/brand/news9-logo.png"
+                alt="NEWS9 – THE VOICE OF TRUTH"
+                width="1536"
+                height="1024"
+                loading="lazy"
+              />
+            </div>
+          </div>
+          <p class="news9-footer__tagline" lang="en">THE VOICE OF TRUTH</p>
+          <p class="news9-footer__desc">
+            यह Step 5 का आइसोलेटेड होमपेज लेआउट प्रीव्यू है। वास्तविक समाचार, बैकएंड, लॉगिन और एडमिन पैनल अभी नहीं बनाए गए हैं।
+          </p>
+        </div>
+
+        <div>
+          <h2 class="news9-footer__heading">प्रमुख अनुभाग</h2>
+          <ul class="news9-footer__links">
+            <li><a class="news9-footer__link" href="#home">होम</a></li>
+            <li><a class="news9-footer__link" href="#latest">ताज़ा ख़बरें</a></li>
+            <li><a class="news9-footer__link" href="news9-category.html?cat=gorakhpur">गोरखपुर</a></li>
+            <li><a class="news9-footer__link" href="news9-category.html?cat=up">उत्तर प्रदेश</a></li>
+            <li><a class="news9-footer__link" href="news9-category.html?cat=politics">राजनीति</a></li>
+            <li><a class="news9-footer__link" href="news9-category.html?cat=video">वीडियो</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="news9-footer__heading">अन्य श्रेणियाँ</h2>
+          <ul class="news9-footer__links">
+            <li><a class="news9-footer__link" href="news9-category.html?cat=india">देश</a></li>
+            <li><a class="news9-footer__link" href="news9-category.html?cat=world">दुनिया</a></li>
+            <li><a class="news9-footer__link" href="news9-category.html?cat=sports">खेल</a></li>
+            <li><a class="news9-footer__link" href="news9-category.html?cat=entertainment">मनोरंजन</a></li>
+            <li><a class="news9-footer__link" href="news9-category.html?cat=business">बिजनेस</a></li>
+            <li><a class="news9-footer__link" href="#live">NEWS9 LIVE</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="news9-footer__bottom">
+        <span lang="en">© NEWS9 – THE VOICE OF TRUTH | All rights reserved.</span>
+        <span>प्रीव्यू मोड • SAMPLE CONTENT ONLY</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Polite preview notification toast -->
+  <div id="news9-preview-toast" class="news9-toast" role="status" aria-live="polite" hidden>
+    <span id="news9-preview-toast-msg"></span>
+    <button id="news9-preview-toast-close" class="news9-toast__close" type="button" aria-label="सूचना बंद करें">×</button>
+  </div>
+
+  <script src="data/news9-data.js" defer></script>
+  <script src="news9-nav-ticker.js" defer></script>
+  <script src="news9-homepage.js" defer></script>
+</body>
+</html>

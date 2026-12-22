@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEWS9 – THE VOICE OF TRUTH | Masthead, Navigation &amp; Ticker Preview</title>
+  <meta
+    name="description"
+    content="Isolated responsive masthead header, primary navigation bar, and breaking news ticker preview for NEWS9 – THE VOICE OF TRUTH."
+  />
+  <link rel="stylesheet" href="news9-header-preview.css" />
+  <link rel="stylesheet" href="news9-nav-ticker.css" />
+</head>
+<body>
+  <a class="skip-link" href="#preview-main">Skip to main content</a>
+
+  <!-- =====================================================================
+       NEWS9 PRODUCTION MASTHEAD HEADER
+       - Desktop/Tablet (>= 768px): Exact unmodified news9-original-banner.png
+         (2000x750) clipped strictly via CSS overflow:hidden to y=195..524
+         (2000:330 active artwork band), hiding only black letterbox bars.
+       - Mobile (< 768px): Exact unmodified transparent news9-logo.png
+         (1536x1024) rendered crisply on a pure white editorial masthead with
+         no distortion, stretching, or horizontal overflow.
+       ===================================================================== -->
+  <header class="news9-masthead" role="banner">
+    <h1 class="sr-only">NEWS9 – THE VOICE OF TRUTH</h1>
+
+    <!-- DESKTOP & TABLET MASTHEAD (>= 768px) -->
+    <div class="news9-masthead__desktop">
+      <div class="news9-banner-shell">
+        <a
+          class="news9-masthead__link"
+          href="#preview-main"
+          aria-label="NEWS9 – THE VOICE OF TRUTH home"
+        >
+          <div class="news9-banner-frame">
+            <img
+              class="news9-banner-frame__img"
+              src="../public/assets/brand/news9-original-banner.png"
+              alt="NEWS9 – THE VOICE OF TRUTH banner"
+              width="2000"
+              height="750"
+              loading="eager"
+              fetchpriority="high"
+              decoding="sync"
+            />
+          </div>
+        </a>
+      </div>
+
+      <div class="news9-masthead__bar" aria-hidden="true">
+        <div class="news9-masthead__bar-inner">
+          <span class="news9-masthead__divider"></span>
+          <p class="news9-masthead__brand-tag">THE VOICE OF TRUTH</p>
+          <span class="news9-masthead__divider"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOBILE MASTHEAD (< 768px) -->
+    <div class="news9-masthead__mobile">
+      <div class="news9-logo-shell">
+        <a
+          class="news9-masthead__link"
+          href="#preview-main"
+          aria-label="NEWS9 – THE VOICE OF TRUTH home"
+        >
+          <div class="news9-logo-frame">
+            <img
+              class="news9-logo-frame__img"
+              src="../public/assets/brand/news9-logo.png"
+              alt="NEWS9 – THE VOICE OF TRUTH"
+              width="1536"
+              height="1024"
+              loading="eager"
+              fetchpriority="high"
+              decoding="sync"
+            />
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="news9-masthead__mobile-strip" aria-hidden="true">
+      <div class="news9-masthead__bar-inner">
+        <span class="news9-masthead__divider"></span>
+        <p class="news9-masthead__brand-tag">THE VOICE OF TRUTH</p>
+        <span class="news9-masthead__divider"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       STEP 4 — PRIMARY NAVIGATION BAR (Royal Navy Blue)
+       - Desktop (>= 1024px): Full 11-item horizontal Hindi navigation bar
+         with distinctive red NEWS9 LIVE treatment.
+       - Mobile & Compact Tablet (< 1024px): Accessible hamburger toggle +
+         collapsible touch-friendly drawer + quick NEWS9 LIVE link.
+       ===================================================================== -->
+  <nav class="news9-nav" aria-label="मुख्य नेविगेशन">
+    <div class="news9-nav__inner">
+      <!-- Desktop Horizontal Menu (>= 1024px) -->
+      <ul class="news9-nav__list" lang="hi">
+        <li class="news9-nav__item">
+          <a
+            class="news9-nav__link is-active"
+            href="#home"
+            data-nav-key="home"
+            aria-current="page"
+          >होम</a>
+        </li>
+        <li class="news9-nav__item">
+          <a class="news9-nav__link" href="#up" data-nav-key="up">उत्तर प्रदेश</a>
+        </li>
+        <li class="news9-nav__item">
+          <a class="news9-nav__link" href="#gorakhpur" data-nav-key="gorakhpur">गोरखपुर</a>
+        </li>
+        <li class="news9-nav__item">
+          <a class="news9-nav__link" href="#politics" data-nav-key="politics">राजनीति</a>
+        </li>
+        <li class="news9-nav__item">
+          <a class="news9-nav__link" href="#india" data-nav-key="india">देश</a>
+        </li>
+        <li class="news9-nav__item">
+          <a class="news9-nav__link" href="#world" data-nav-key="world">दुनिया</a>
+        </li>
+        <li class="news9-nav__item">
+          <a class="news9-nav__link" href="#sports" data-nav-key="sports">खेल</a>
+        </li>
+        <li class="news9-nav__item">
+          <a class="news9-nav__link" href="#entertainment" data-nav-key="entertainment">मनोरंजन</a>
+        </li>
+        <li class="news9-nav__item">
+          <a class="news9-nav__link" href="#business" data-nav-key="business">बिजनेस</a>
+        </li>
+        <li class="news9-nav__item">
+          <a class="news9-nav__link" href="#video" data-nav-key="video">वीडियो</a>
+        </li>
+        <li class="news9-nav__item news9-nav__item--live">
+          <a
+            class="news9-nav__live-link"
+            href="#live"
+            data-nav-key="live"
+            lang="en"
+          >
+            <span class="news9-live-dot" aria-hidden="true"></span>
+            NEWS9 LIVE
+          </a>
+        </li>
+      </ul>
+
+      <!-- Mobile & Compact Tablet Trigger Bar (< 1024px) -->
+      <div class="news9-nav__mobile-bar">
+        <button
+          id="news9-menu-toggle"
+          class="news9-nav__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="news9-mobile-menu"
+          aria-label="नेविगेशन मेनू खोलें"
+        >
+          <span class="news9-nav__hamburger" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span lang="hi">मेनू</span>
+        </button>
+
+        <a
+          class="news9-nav__live-link"
+          href="#live"
+          data-nav-key="live"
+        >
+          <span class="news9-live-dot" aria-hidden="true"></span>
+          NEWS9 LIVE
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Collapsible Drawer -->
+    <div
+      id="news9-mobile-menu"
+      class="news9-mobile-menu"
+      lang="hi"
+      hidden
+    >
+      <ul class="news9-mobile-menu__list">
+        <li class="news9-mobile-menu__item">
+          <a
+            class="news9-mobile-menu__link is-active"
+            href="#home"
+            data-nav-key="home"
+            aria-current="page"
+          >होम</a>
+        </li>
+        <li class="news9-mobile-menu__item">
+          <a class="news9-mobile-menu__link" href="#up" data-nav-key="up">उत्तर प्रदेश</a>
+        </li>
+        <li class="news9-mobile-menu__item">
+          <a class="news9-mobile-menu__link" href="#gorakhpur" data-nav-key="gorakhpur">गोरखपुर</a>
+        </li>
+        <li class="news9-mobile-menu__item">
+          <a class="news9-mobile-menu__link" href="#politics" data-nav-key="politics">राजनीति</a>
+        </li>
+        <li class="news9-mobile-menu__item">
+          <a class="news9-mobile-menu__link" href="#india" data-nav-key="india">देश</a>
+        </li>
+        <li class="news9-mobile-menu__item">
+          <a class="news9-mobile-menu__link" href="#world" data-nav-key="world">दुनिया</a>
+        </li>
+        <li class="news9-mobile-menu__item">
+          <a class="news9-mobile-menu__link" href="#sports" data-nav-key="sports">खेल</a>
+        </li>
+        <li class="news9-mobile-menu__item">
+          <a class="news9-mobile-menu__link" href="#entertainment" data-nav-key="entertainment">मनोरंजन</a>
+        </li>
+        <li class="news9-mobile-menu__item">
+          <a class="news9-mobile-menu__link" href="#business" data-nav-key="business">बिजनेस</a>
+        </li>
+        <li class="news9-mobile-menu__item">
+          <a class="news9-mobile-menu__link" href="#video" data-nav-key="video">वीडियो</a>
+        </li>
+        <li class="news9-mobile-menu__item">
+          <a
+            class="news9-mobile-menu__link news9-mobile-menu__link--live"
+            href="#live"
+            data-nav-key="live"
+            lang="en"
+          >
+            <span class="news9-live-dot" aria-hidden="true"></span>
+            NEWS9 LIVE
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       STEP 4 — BREAKING NEWS TICKER (Deep Red)
+       - Clearly marked DEMO text only — zero invented real news.
+       - Pauses automatically on hover, keyboard focus, or toggle button.
+       - Honors prefers-reduced-motion: reduce (static readable display).
+       ===================================================================== -->
+  <section
+    id="news9-ticker"
+    class="news9-ticker"
+    aria-label="Breaking news ticker"
+  >
+    <div class="news9-ticker__inner">
+      <div class="news9-ticker__label">BREAKING NEWS</div>
+
+      <div class="news9-ticker__viewport" aria-live="off">
+        <div class="news9-ticker__track">
+          <ul class="news9-ticker__group" lang="hi">
+            <li class="news9-ticker__item">
+              <span class="news9-ticker__badge" lang="en">DEMO</span>
+              यह केवल ब्रेकिंग न्यूज़ टिकर का डेमो पाठ है — वास्तविक समाचार फ़ीड जुड़ने पर ताज़ा ख़बरें यहाँ प्रदर्शित होंगी।
+            </li>
+            <li class="news9-ticker__item">
+              <span class="news9-ticker__badge" lang="en">DEMO</span>
+              NEWS9 – THE VOICE OF TRUTH | परीक्षण संदेश: यह कोई वास्तविक समाचार नहीं है।
+            </li>
+            <li class="news9-ticker__item" lang="en">
+              <span class="news9-ticker__badge">DEMO</span>
+              Breaking headlines will appear here once the live NEWS9 feed is connected.
+            </li>
+          </ul>
+
+          <!-- Duplicate track for seamless continuous CSS horizontal loop -->
+          <ul
+            class="news9-ticker__group news9-ticker__group--clone"
+            aria-hidden="true"
+            lang="hi"
+          >
+            <li class="news9-ticker__item">
+              <span class="news9-ticker__badge" lang="en">DEMO</span>
+              यह केवल ब्रेकिंग न्यूज़ टिकर का डेमो पाठ है — वास्तविक समाचार फ़ीड जुड़ने पर ताज़ा ख़बरें यहाँ प्रदर्शित होंगी।
+            </li>
+            <li class="news9-ticker__item">
+              <span class="news9-ticker__badge" lang="en">DEMO</span>
+              NEWS9 – THE VOICE OF TRUTH | परीक्षण संदेश: यह कोई वास्तविक समाचार नहीं है।
+            </li>
+            <li class="news9-ticker__item" lang="en">
+              <span class="news9-ticker__badge">DEMO</span>
+              Breaking headlines will appear here once the live NEWS9 feed is connected.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="news9-ticker__controls">
+        <button
+          id="news9-ticker-toggle"
+          class="news9-ticker__btn"
+          type="button"
+          aria-pressed="false"
+          aria-label="ब्रेकिंग न्यूज़ टिकर रोकें"
+        >
+          <span id="news9-ticker-icon" aria-hidden="true">❚❚</span>
+          <span id="news9-ticker-label" class="news9-ticker__btn-label">Pause</span>
+        </button>
+        <span id="news9-ticker-status" class="sr-only" aria-live="polite">
+          Ticker playing
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal isolated preview context (not homepage content) -->
+  <main id="preview-main" class="preview-stage">
+    <aside class="preview-note" aria-label="Header preview information">
+      <p class="preview-note__kicker">Isolated Preview — Steps 3 &amp; 4</p>
+      <p class="preview-note__text">
+        This preview renders the untouched <strong>NEWS9 – THE VOICE OF TRUTH</strong>
+        masthead, the 11-item Hindi primary navigation bar, and the Deep Red
+        breaking news ticker using clearly marked <strong>DEMO</strong> text.
+        No homepage news cards, backend, or admin panel has been built yet.
+      </p>
+    </aside>
+  </main>
+
+  <script src="news9-nav-ticker.js" defer></script>
+</body>
+</html>

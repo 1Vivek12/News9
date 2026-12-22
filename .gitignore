@@ -1,0 +1,20 @@
+# Local environment & secret files (NEVER commit real secrets)
+.env
+.env.local
+.env.*.local
+
+# Legacy Phase 1 PHP secret config (kept untouched, never commit real creds)
+config/config.php
+
+# Local-only Supabase browser config override (if used)
+preview/js/supabase-config.local.js
+
+# Vercel & optional tooling
+.vercel/
+node_modules/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

@@ -1,0 +1,9 @@
+# Block all direct HTTP access to configuration and database helper files.
+# Production note: Also keep this entire directory OUTSIDE public_html/.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

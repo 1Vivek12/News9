@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Demo lead news placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06132b"/>
+      <stop offset="60%" stop-color="#0a1e42"/>
+      <stop offset="100%" stop-color="#142f63"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <polygon points="820,0 1200,0 1200,675 640,675" fill="#9b111e" fill-opacity="0.22"/>
+  <rect x="0" y="665" width="1200" height="10" fill="#9b111e"/>
+  <g transform="translate(600, 315)" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">
+    <rect x="-110" y="-92" width="220" height="40" rx="2" fill="#9b111e"/>
+    <text x="0" y="-66" fill="#ffffff" font-size="18" font-weight="700" letter-spacing="3">DEMO IMAGE</text>
+    <text x="0" y="6" fill="#ffffff" font-size="40" font-weight="700" letter-spacing="1">Lead Story Visual</text>
+    <text x="0" y="48" fill="#dce2ec" font-size="22" font-weight="400">Neutral Editorial Placeholder • 16:9</text>
+  </g>
+</svg>
