@@ -1191,3 +1191,70 @@
     transform: none;
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   Dynamic Portrait Gallery Strip (Separate component below masthead banner)
+   -------------------------------------------------------------------------- */
+.news9-portrait-strip {
+  background: var(--news9-surface, #f7f8fb);
+  border-bottom: 1px solid var(--news9-border, #dce2ec);
+  padding: 10px 0;
+}
+
+.news9-portrait-strip__inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.news9-portrait-strip__list {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.news9-portrait-card {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--news9-white, #ffffff);
+  border: 1px solid var(--news9-border, #dce2ec);
+  border-radius: 3px;
+  padding: 6px 10px;
+  min-width: 190px;
+  max-width: 240px;
+}
+
+.news9-portrait-card__img {
+  width: 48px;
+  height: 58px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 2px;
+  flex-shrink: 0;
+  border: 1px solid var(--news9-border, #dce2ec);
+}
+
+.news9-portrait-card__text {
+  min-width: 0;
+}
+
+.news9-portrait-card__name {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--news9-navy, #0a1e42);
+  line-height: 1.25;
+}
+
+.news9-portrait-card__caption {
+  margin: 2px 0 0;
+  font-size: 0.76rem;
+  color: var(--news9-text-muted, #4a5970);
+  line-height: 1.25;
+}

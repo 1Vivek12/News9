@@ -488,5 +488,9 @@
   }
 
   window.NEWS9_RENDER_HOMEPAGE = renderHomepage;
-  renderHomepage();
+  if (window.NEWS9_DATA_READY && typeof window.NEWS9_DATA_READY.then === "function") {
+    window.NEWS9_DATA_READY.then(renderHomepage, renderHomepage);
+  } else {
+    renderHomepage();
+  }
 })();

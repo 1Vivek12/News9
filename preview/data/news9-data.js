@@ -856,7 +856,9 @@
 
   function getRelatedArticles(article, limit) {
     const max = limit || 3;
-    const pool = getPublishedArticles();
+    const pool = getPublishedArticles().filter(function (a) {
+      return a.isSample === false;
+    });
     const sameCat = pool.filter(function (a) {
       return a.slug !== article.slug && a.category === article.category;
     });

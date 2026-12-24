@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Dashboard | NEWS9 – THE VOICE OF TRUTH</title>
+  <link rel="stylesheet" href="news9-admin.css" />
+</head>
+<body>
+  <!-- TOP BRAND BAR -->
+  <header class="admin-topbar" role="banner">
+    <div class="admin-topbar__inner">
+      <div class="admin-topbar__brand">
+        <button
+          id="admin-sidebar-toggle"
+          class="admin-sidebar-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="admin-sidebar"
+          aria-label="Open admin navigation"
+          hidden
+        >
+          &#9776; Menu
+        </button>
+
+        <div class="admin-topbar__logo-box">
+          <div class="admin-logo-frame">
+            <img
+              class="admin-logo-frame__img"
+              src="../public/assets/brand/news9-logo.png"
+              alt="NEWS9 – THE VOICE OF TRUTH"
+              width="1536"
+              height="1024"
+              loading="eager"
+              decoding="sync"
+            />
+          </div>
+        </div>
+        <div class="admin-topbar__meta">
+          <p class="admin-topbar__title">NEWS9 NEWSROOM ADMIN</p>
+          <p class="admin-topbar__tagline">THE VOICE OF TRUTH</p>
+        </div>
+      </div>
+
+      <div class="admin-topbar__actions">
+        <a class="admin-link-btn" href="news9-homepage.html">Public Portal</a>
+        <button
+          id="admin-logout-btn"
+          class="admin-link-btn admin-link-btn--danger"
+          type="button"
+          hidden
+        >
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- AUTH GATE (shown until Supabase Auth + user_profiles check passes) -->
+  <main id="admin-auth-gate-wrap" class="admin-dash-main">
+    <section id="admin-auth-gate" class="admin-gate-box" aria-live="polite">
+      <h1>Verifying Newsroom Access&hellip;</h1>
+      <p>Checking Supabase Auth session and active role permissions.</p>
+    </section>
+  </main>
+
+  <!-- PROTECTED PHASE 1 ADMIN DASHBOARD SHELL -->
+  <div id="admin-shell" class="admin-shell" hidden>
+    <div id="admin-sidebar-backdrop" class="admin-sidebar__backdrop" hidden></div>
+
+    <!-- Responsive Sidebar Navigation -->
+    <aside id="admin-sidebar" class="admin-sidebar" aria-label="Admin sidebar navigation">
+      <div class="admin-sidebar__mobile-head">
+        <p class="admin-sidebar__mobile-title">NEWS9 Admin Menu</p>
+        <button
+          id="admin-sidebar-close"
+          class="admin-sidebar__close"
+          type="button"
+          aria-label="Close admin navigation"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="admin-sidebar__group">
+        <p class="admin-sidebar__label">Newsroom</p>
+        <ul class="admin-nav-list">
+          <li class="admin-nav-item">
+            <button class="admin-nav-link is-active" type="button" data-section="overview">
+              <span>Dashboard Overview</span>
+              <span class="admin-nav-pill">Live</span>
+            </button>
+          </li>
+          <li class="admin-nav-item">
+            <button class="admin-nav-link" type="button" data-section="articles">
+              <span>All Articles</span>
+              <span class="admin-nav-pill" id="nav-count-articles">&ndash;</span>
+            </button>
+          </li>
+          <li class="admin-nav-item">
+            <button class="admin-nav-link" type="button" data-section="pending">
+              <span>Pending Review</span>
+              <span class="admin-nav-pill" id="nav-count-pending">&ndash;</span>
+            </button>
+          </li>
+          <li class="admin-nav-item">
+            <button class="admin-nav-link" type="button" data-section="new-article">
+              <span>+ New Article</span>
+            </button>
+          </li>
+          <li class="admin-nav-item">
+            <button class="admin-nav-link" type="button" data-section="media">
+              <span>Media Library</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Super Admin Only Navigation -->
+      <div class="admin-sidebar__group" data-super-only="true" hidden>
+        <p class="admin-sidebar__label">Super Admin</p>
+        <ul class="admin-nav-list">
+          <li class="admin-nav-item">
+            <button class="admin-nav-link" type="button" data-section="users">
+              <span>Reporters &amp; Users</span>
+              <span class="admin-nav-pill" id="nav-count-reporters">&ndash;</span>
+            </button>
+          </li>
+          <li class="admin-nav-item">
+            <button class="admin-nav-link" type="button" data-section="categories">
+              <span>Categories</span>
+              <span class="admin-nav-pill" id="nav-count-categories">9</span>
+            </button>
+          </li>
+          <li class="admin-nav-item">
+            <button class="admin-nav-link" type="button" data-section="portraits">
+              <span>Portrait Gallery</span>
+              <span class="admin-nav-pill" id="nav-count-portraits">0</span>
+            </button>
+          </li>
+          <li class="admin-nav-item">
+            <button class="admin-nav-link" type="button" data-section="audit">
+              <span>Audit Logs</span>
+              <span class="admin-nav-pill" id="nav-count-audit">&ndash;</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="admin-sidebar__footer">
+        <strong>Phase 2C:</strong> News, Media &amp; User Management
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Workspace -->
+    <main class="admin-workspace" id="main-content">
+      <div class="admin-workspace__inner">
+        <div id="admin-dash-alert" class="admin-alert admin-alert--error" role="alert" hidden></div>
+        <div id="admin-dash-info" class="admin-alert admin-alert--info" role="status" hidden></div>
+
+        <!-- VIEW 1: DASHBOARD OVERVIEW -->
+        <div id="view-overview" class="admin-view">
+          <!-- Welcome Header -->
+          <section class="admin-welcome" aria-labelledby="welcome-heading">
+            <div>
+              <h1 id="welcome-heading" class="admin-welcome__title">
+                Welcome, <span id="admin-user-name">Staff Member</span>
+              </h1>
+              <p class="admin-welcome__sub">
+                Signed in as <strong id="admin-user-email"></strong> &bull; Live Supabase Data
+              </p>
+            </div>
+            <div class="admin-welcome__actions">
+              <button id="admin-quick-new-btn" class="admin-btn-primary" type="button">
+                + New Article
+              </button>
+              <button id="admin-refresh-btn" class="admin-refresh-btn" type="button">
+                Refresh Stats
+              </button>
+              <span id="admin-role-badge" class="admin-role-badge">ROLE</span>
+            </div>
+          </section>
+
+        <!-- 5 Overview KPI Cards -->
+        <section aria-label="Newsroom Overview Statistics">
+          <div class="admin-kpi-grid">
+            <article class="admin-kpi">
+              <span class="admin-kpi__label">Total Articles</span>
+              <span id="stat-total" class="admin-kpi__value">&ndash;</span>
+              <span class="admin-kpi__hint">All statuses in database</span>
+            </article>
+
+            <article class="admin-kpi">
+              <span class="admin-kpi__label">Published</span>
+              <span id="stat-published" class="admin-kpi__value">&ndash;</span>
+              <span class="admin-kpi__hint">Live on public portal</span>
+            </article>
+
+            <article class="admin-kpi admin-kpi--red">
+              <span class="admin-kpi__label">Pending Review</span>
+              <span id="stat-pending" class="admin-kpi__value">&ndash;</span>
+              <span class="admin-kpi__hint">Awaiting editor approval</span>
+            </article>
+
+            <article class="admin-kpi">
+              <span class="admin-kpi__label">Drafts</span>
+              <span id="stat-drafts" class="admin-kpi__value">&ndash;</span>
+              <span class="admin-kpi__hint">Saved in-progress stories</span>
+            </article>
+
+            <article class="admin-kpi">
+              <span class="admin-kpi__label">Reporters</span>
+              <span id="stat-reporters" class="admin-kpi__value">&ndash;</span>
+              <span id="stat-reporters-hint" class="admin-kpi__hint">Registered reporter accounts</span>
+            </article>
+          </div>
+        </section>
+
+        <!-- Recent Articles Table from Supabase -->
+        <section class="admin-panel" aria-labelledby="recent-heading">
+          <div class="admin-panel__head">
+            <div>
+              <h2 id="recent-heading" class="admin-panel__title">Recent Articles</h2>
+              <p class="admin-panel__sub">Latest 8 records fetched live from <code>public.articles</code></p>
+            </div>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Headline</th>
+                  <th>Category</th>
+                  <th>Status</th>
+                  <th>Author</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="admin-recent-tbody">
+                <tr>
+                  <td colspan="5" class="admin-empty-row">Loading recent articles from Supabase&hellip;</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Role Capabilities Summary -->
+        <section aria-label="Authorized Role Permissions">
+          <div class="admin-grid">
+            <article class="admin-card">
+              <span class="admin-card__tag">Editor &amp; Super Admin</span>
+              <h2 class="admin-card__title">Editorial Review &amp; Publishing</h2>
+              <p class="admin-card__desc">
+                Review reporter submissions, approve, publish, or archive articles across all 9 Hindi categories.
+              </p>
+            </article>
+
+            <article class="admin-card">
+              <span class="admin-card__tag">Editor &amp; Super Admin</span>
+              <h2 class="admin-card__title">Article &amp; Video Media</h2>
+              <p class="admin-card__desc">
+                Manage editorial photos and video bulletins in the secured <code>news-images</code> and <code>news-videos</code> buckets.
+              </p>
+            </article>
+
+            <article class="admin-card admin-card--super" data-super-only="true" hidden>
+              <span class="admin-card__tag">Super Admin Only</span>
+              <h2 class="admin-card__title">Users, Portraits &amp; Audit Logs</h2>
+              <p class="admin-card__desc">
+                Manage staff roles, approve Dynamic Portrait Gallery entries, and inspect immutable <code>audit_logs</code>.
+              </p>
+            </article>
+          </div>
+        </section>
+        </div>
+
+        <!-- VIEW 2: NEWS MANAGEMENT LIST (Search + Category/Status/Author/Date Filters) -->
+        <div id="view-articles" class="admin-view" hidden>
+          <div class="admin-toolbar">
+            <div>
+              <h1 class="admin-welcome__title" style="margin-bottom: 2px;">News Management</h1>
+              <p class="admin-welcome__sub">
+                Search, filter, review, and manage articles. <strong>SAMPLE / DEMO</strong> records are protected.
+              </p>
+            </div>
+            <div class="admin-welcome__actions">
+              <button id="nm-new-btn" class="admin-btn-primary" type="button">+ Create Article</button>
+              <button id="nm-refresh-btn" class="admin-refresh-btn" type="button">Reload List</button>
+            </div>
+          </div>
+
+          <section class="admin-panel" aria-label="All Articles Management">
+            <div class="admin-filters">
+              <div class="admin-filter-field">
+                <label class="admin-filter-label" for="nm-search">Search (Headline / Slug / Author)</label>
+                <input id="nm-search" class="admin-input" type="search" placeholder="Search articles..." />
+              </div>
+
+              <div class="admin-filter-field">
+                <label class="admin-filter-label" for="nm-filter-category">Category</label>
+                <select id="nm-filter-category" class="admin-select">
+                  <option value="all">All Categories</option>
+                </select>
+              </div>
+
+              <div class="admin-filter-field">
+                <label class="admin-filter-label" for="nm-filter-status">Status</label>
+                <select id="nm-filter-status" class="admin-select">
+                  <option value="all">All Statuses</option>
+                  <option value="draft">Draft</option>
+                  <option value="pending_review">Pending Review</option>
+                  <option value="approved">Approved</option>
+                  <option value="published">Published</option>
+                  <option value="rejected">Rejected</option>
+                  <option value="archived">Archived</option>
+                </select>
+              </div>
+
+              <div class="admin-filter-field">
+                <label class="admin-filter-label" for="nm-filter-author">Author</label>
+                <select id="nm-filter-author" class="admin-select">
+                  <option value="all">All Authors</option>
+                </select>
+              </div>
+
+              <div class="admin-filter-field">
+                <label class="admin-filter-label" for="nm-filter-date">Date</label>
+                <input id="nm-filter-date" class="admin-input" type="date" />
+              </div>
+
+              <div class="admin-filter-field">
+                <button id="nm-clear-filters" class="admin-btn-outline" type="button">Clear</button>
+              </div>
+            </div>
+
+            <div class="admin-panel__head">
+              <p id="nm-result-count" class="admin-panel__sub">Loading articles&hellip;</p>
+            </div>
+
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Headline &amp; Slug</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Author</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="nm-tbody">
+                  <tr>
+                    <td colspan="6" class="admin-empty-row">Loading articles&hellip;</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- VIEW 3: CREATE / EDIT ARTICLE FORM -->
+        <div id="view-editor" class="admin-view" hidden>
+          <div class="admin-toolbar">
+            <div>
+              <h1 id="ed-heading" class="admin-welcome__title" style="margin-bottom: 2px;">Create New Article</h1>
+              <p id="ed-subheading" class="admin-welcome__sub">
+                Create a news draft or submit for editorial review.
+              </p>
+            </div>
+            <button id="ed-back-btn" class="admin-btn-outline" type="button">&larr; Back to Articles</button>
+          </div>
+
+          <section class="admin-panel" aria-labelledby="ed-heading">
+            <form id="article-editor-form" class="admin-form-body" novalidate>
+              <input id="ed-id" type="hidden" value="" />
+
+              <div id="ed-sample-warning" class="admin-alert admin-alert--error" hidden>
+                This is a protected <strong>DEMO / SAMPLE</strong> article. Editing or publishing it as real news is blocked.
+              </div>
+
+              <div class="admin-form-grid">
+                <div class="admin-field">
+                  <label class="admin-label" for="ed-title">Headline (Hindi / Title) *</label>
+                  <input id="ed-title" class="admin-input" type="text" required placeholder="समाचार का स्पष्ट शीर्षक लिखें..." />
+                </div>
+              </div>
+
+              <div class="admin-form-grid admin-form-grid--2">
+                <div class="admin-field">
+                  <label class="admin-label" for="ed-slug">URL Slug (lowercase, hyphenated) *</label>
+                  <input id="ed-slug" class="admin-input" type="text" required placeholder="e.g. gorakhpur-local-update-1" />
+                  <p class="admin-field-hint">Must be unique, lowercase, non-empty (no spaces).</p>
+                </div>
+
+                <div class="admin-field">
+                  <label class="admin-label" for="ed-category">Category *</label>
+                  <select id="ed-category" class="admin-select" required>
+                    <option value="">Select Category</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="admin-form-grid admin-form-grid--2">
+                <div class="admin-field">
+                  <label class="admin-label" for="ed-kicker">Location / Kicker Label</label>
+                  <input id="ed-kicker" class="admin-input" type="text" placeholder="उदा. गोरखपुर / लखनऊ / नई दिल्ली" />
+                  <p class="admin-field-hint">Stored in <code>articles.kicker</code> (no separate location column in current schema).</p>
+                </div>
+
+                <div class="admin-field">
+                  <label class="admin-label" for="ed-author-name">Author Display Name</label>
+                  <input id="ed-author-name" class="admin-input" type="text" placeholder="Reporter / Desk Name" />
+                </div>
+              </div>
+
+              <div class="admin-field">
+                <label class="admin-label" for="ed-summary">Short Summary / Deck *</label>
+                <textarea id="ed-summary" class="admin-textarea" required placeholder="समाचार का 1-2 वाक्य का संक्षिप्त सारांश..."></textarea>
+              </div>
+
+              <div class="admin-field">
+                <label class="admin-label" for="ed-content">Full News Content (separate paragraphs with a blank line) *</label>
+                <textarea id="ed-content" class="admin-textarea admin-textarea--tall" required placeholder="पूरा समाचार यहाँ लिखें...&#10;&#10;नया पैराग्राफ शुरू करने के लिए एक खाली पंक्ति छोड़ें।"></textarea>
+              </div>
+
+              <div class="admin-form-grid admin-form-grid--2">
+                <div class="admin-field">
+                  <label class="admin-label" for="ed-tags">Tags (comma-separated)</label>
+                  <input id="ed-tags" class="admin-input" type="text" placeholder="गोरखपुर, उत्तर प्रदेश, मुख्य खबर" />
+                </div>
+
+                <div class="admin-field" id="ed-rejection-wrap" hidden>
+                  <label class="admin-label" for="ed-rejection-reason">Rejection / Review Note (Editor / Super Admin)</label>
+                  <input id="ed-rejection-reason" class="admin-input" type="text" placeholder="Optional reason if rejecting..." />
+                </div>
+              </div>
+
+              <!-- Editorial Flags (DB enforces false for reporters) -->
+              <div id="ed-flags-wrap" class="admin-checks-row" hidden>
+                <label class="admin-check-label">
+                  <input id="ed-is-featured" type="checkbox" />
+                  <span>Featured Story</span>
+                </label>
+                <label class="admin-check-label">
+                  <input id="ed-is-lead" type="checkbox" />
+                  <span>Homepage Lead</span>
+                </label>
+                <label class="admin-check-label">
+                  <input id="ed-is-breaking" type="checkbox" />
+                  <span>Breaking Ticker</span>
+                </label>
+              </div>
+
+              <!-- Phase 2B: Article Images & Video Media Panel -->
+              <section id="ed-media-panel" class="admin-media-panel" aria-label="Article Images and Video">
+                <div class="admin-media-panel__head">
+                  <div>
+                    <h3 class="admin-media-panel__title">Images &amp; Video Media</h3>
+                    <p class="admin-field-hint">
+                      Images: JPEG, PNG, WebP (max 10 MB each, bucket <code>news-images</code>).
+                      Videos: MP4, WebM (max 100 MB, Editor/Super Admin only, bucket <code>news-videos</code>) or External Video URL.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="admin-media-actions">
+                  <label class="admin-btn-secondary admin-file-btn" for="ed-image-input">
+                    + Select / Gallery Images
+                  </label>
+                  <input id="ed-image-input" class="admin-sr-input" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+
+                  <label class="admin-btn-outline admin-file-btn" for="ed-camera-input">
+                    Camera Upload (Mobile)
+                  </label>
+                  <input id="ed-camera-input" class="admin-sr-input" type="file" accept="image/*" capture="environment" />
+
+                  <label id="ed-video-file-label" class="admin-btn-outline admin-file-btn" for="ed-video-input">
+                    + Upload Video (MP4/WebM)
+                  </label>
+                  <input id="ed-video-input" class="admin-sr-input" type="file" accept="video/mp4,video/webm" />
+                </div>
+
+                <div id="ed-upload-progress" class="admin-upload-progress" hidden>
+                  <div class="admin-upload-progress__bar">
+                    <div id="ed-upload-progress-fill" class="admin-upload-progress__fill" style="width: 0%;"></div>
+                  </div>
+                  <span id="ed-upload-progress-text" class="admin-upload-progress__text">Uploading 0%</span>
+                </div>
+
+                <div id="ed-media-error" class="admin-alert" role="alert" hidden></div>
+
+                <div id="ed-media-gallery" class="admin-media-gallery">
+                  <p class="admin-empty-text">No images attached yet. Upload from gallery or camera above.</p>
+                </div>
+
+                <div class="admin-form-grid admin-form-grid--2" style="margin-top: 14px;">
+                  <div class="admin-field">
+                    <label class="admin-label" for="ed-video-url">Video URL (Uploaded or External YouTube / MP4)</label>
+                    <input id="ed-video-url" class="admin-input" type="url" placeholder="https://... (optional)" />
+                  </div>
+                  <div class="admin-field">
+                    <label class="admin-label" for="ed-video-duration">Video Duration (MM:SS)</label>
+                    <input id="ed-video-duration" class="admin-input" type="text" placeholder="e.g. 02:45" />
+                  </div>
+                </div>
+              </section>
+
+              <!-- Role-Aware Workflow Action Buttons (Enforced by DB Triggers & RLS) -->
+              <div class="admin-form-actions">
+                <button id="btn-save-draft" class="admin-btn-outline" type="button" data-target-status="draft">
+                  Save Draft
+                </button>
+                <button id="btn-submit-review" class="admin-btn-secondary" type="button" data-target-status="pending_review">
+                  Submit for Review
+                </button>
+                <button id="btn-approve" class="admin-btn-secondary" type="button" data-target-status="approved" hidden>
+                  Approve
+                </button>
+                <button id="btn-reject" class="admin-btn-outline" type="button" data-target-status="rejected" hidden>
+                  Reject
+                </button>
+                <button id="btn-publish" class="admin-btn-primary" type="button" data-target-status="published" hidden>
+                  Publish Live
+                </button>
+                <button id="btn-archive" class="admin-btn-outline" type="button" data-target-status="archived" hidden>
+                  Archive
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <!-- VIEW 4: MEDIA LIBRARY (Uploaded Article Images & Videos) -->
+        <div id="view-media" class="admin-view" hidden>
+          <div class="admin-toolbar">
+            <div>
+              <h1 class="admin-page-title">Media Library</h1>
+              <p class="admin-page-subtitle">
+                Browse uploaded photos and videos from <code>article_media</code> (<code>news-images</code> &amp; <code>news-videos</code>).
+              </p>
+            </div>
+            <div class="admin-toolbar__actions">
+              <button id="btn-refresh-media" class="admin-btn-outline" type="button">Reload Media</button>
+            </div>
+          </div>
+
+          <section class="admin-panel" aria-label="Media Library Filters">
+            <div class="admin-filters">
+              <div class="admin-field">
+                <label class="admin-label" for="ml-search">Search (Article / Caption / Alt / Path)</label>
+                <input id="ml-search" class="admin-input" type="search" placeholder="Search media..." />
+              </div>
+              <div class="admin-field">
+                <label class="admin-label" for="ml-type">Media Type</label>
+                <select id="ml-type" class="admin-select">
+                  <option value="">All Media</option>
+                  <option value="image">Images</option>
+                  <option value="video">Videos</option>
+                </select>
+              </div>
+            </div>
+            <div id="ml-count-bar" class="admin-count-bar">Loading media...</div>
+            <div id="ml-grid" class="admin-media-library-grid">
+              <p class="admin-empty-text">Loading media files...</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- VIEW 5: PHASE 2C MODULE 1 - USER, REPORTER & EDITOR MANAGEMENT (SUPER ADMIN ONLY) -->
+        <div id="view-users" class="admin-view" hidden>
+          <div class="admin-toolbar">
+            <div>
+              <h1 class="admin-page-title">Reporters &amp; User Management</h1>
+              <p class="admin-page-subtitle">
+                Super Admin only: manage <code>user_profiles</code>, <code>reporter_profiles</code>, verification, and account access.
+              </p>
+            </div>
+            <div class="admin-toolbar__actions">
+              <button id="um-create-btn" class="admin-btn-primary" type="button">+ New Reporter / User</button>
+              <button id="um-refresh-btn" class="admin-btn-outline" type="button">Reload Users</button>
+            </div>
+          </div>
+
+          <div class="admin-tabs" role="tablist" aria-label="User Management Tabs">
+            <button class="admin-tab is-active" type="button" role="tab" aria-selected="true" data-um-tab="all">All Users</button>
+            <button class="admin-tab" type="button" role="tab" aria-selected="false" data-um-tab="reporters">Reporters</button>
+            <button class="admin-tab" type="button" role="tab" aria-selected="false" data-um-tab="editors">Editors</button>
+          </div>
+
+          <!-- TAB 1: ALL USERS -->
+          <section id="um-panel-all" class="admin-panel" aria-label="All Users List">
+            <div class="admin-filters">
+              <div class="admin-field">
+                <label class="admin-label" for="um-search">Search (Name / Email)</label>
+                <input id="um-search" class="admin-input" type="search" placeholder="Search users..." />
+              </div>
+              <div class="admin-field">
+                <label class="admin-label" for="um-filter-role">Role</label>
+                <select id="um-filter-role" class="admin-select">
+                  <option value="all">All Roles</option>
+                  <option value="super_admin">Super Admin</option>
+                  <option value="editor">Editor</option>
+                  <option value="reporter">Reporter</option>
+                </select>
+              </div>
+              <div class="admin-field">
+                <label class="admin-label" for="um-filter-status">Account Status</label>
+                <select id="um-filter-status" class="admin-select">
+                  <option value="all">All Statuses</option>
+                  <option value="active">Active</option>
+                  <option value="inactive">Inactive</option>
+                </select>
+              </div>
+            </div>
+            <div id="um-all-count" class="admin-count-bar">Loading users...</div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Name &amp; Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="um-all-tbody">
+                  <tr><td colspan="5" class="admin-empty-text">Loading users...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- TAB 2: REPORTERS -->
+          <section id="um-panel-reporters" class="admin-panel" aria-label="Reporters Management" hidden>
+            <div class="admin-filters">
+              <div class="admin-field">
+                <label class="admin-label" for="rep-search">Search (Name / Email / Press ID / Location)</label>
+                <input id="rep-search" class="admin-input" type="search" placeholder="Search reporters..." />
+              </div>
+            </div>
+            <div id="um-rep-count" class="admin-count-bar">Loading reporters...</div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Reporter &amp; Press ID</th>
+                    <th>Phone &amp; Location</th>
+                    <th>Articles (Sub / Pub / Pend)</th>
+                    <th>Verification &amp; Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="um-rep-tbody">
+                  <tr><td colspan="5" class="admin-empty-text">Loading reporters...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- TAB 3: EDITORS -->
+          <section id="um-panel-editors" class="admin-panel" aria-label="Editors Management" hidden>
+            <div class="admin-perm-box">
+              <strong>Editor Permissions (Enforced by Database RLS &amp; Triggers):</strong>
+              <span>Can read all articles, edit submissions, approve/reject pending news, upload images/videos, and manage article media. Cannot publish live, archive, manage users/roles, or modify audit logs.</span>
+            </div>
+            <div id="um-ed-count" class="admin-count-bar">Loading editors...</div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Editor Name &amp; Email</th>
+                    <th>Account Status</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="um-ed-tbody">
+                  <tr><td colspan="4" class="admin-empty-text">Loading editors...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- VIEW 6: PHASE 2C MODULE 2 - CATEGORIES MANAGEMENT (SUPER ADMIN ONLY) -->
+        <div id="view-categories" class="admin-view" hidden>
+          <div class="admin-toolbar">
+            <div>
+              <h1 class="admin-page-title">Categories Management</h1>
+              <p class="admin-page-subtitle">
+                Super Admin only: manage newsroom categories, display order, and active/inactive visibility. Referenced categories cannot be deleted.
+              </p>
+            </div>
+            <div class="admin-toolbar__actions">
+              <button id="cat-add-btn" class="admin-btn-primary" type="button">+ Add Category</button>
+              <button id="cat-refresh-btn" class="admin-btn-outline" type="button">Reload Categories</button>
+            </div>
+          </div>
+
+          <section class="admin-panel" aria-label="Categories Filters and List">
+            <div class="admin-filters">
+              <div class="admin-field">
+                <label class="admin-label" for="cat-search">Search (Name / Slug / Description)</label>
+                <input id="cat-search" class="admin-input" type="search" placeholder="Search categories..." />
+              </div>
+              <div class="admin-field">
+                <label class="admin-label" for="cat-filter-status">Status</label>
+                <select id="cat-filter-status" class="admin-select">
+                  <option value="all">All Statuses</option>
+                  <option value="active">Active Only</option>
+                  <option value="inactive">Inactive Only</option>
+                </select>
+              </div>
+            </div>
+            <div id="cat-count-bar" class="admin-count-bar">Loading categories...</div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Name &amp; Title</th>
+                    <th>Slug &amp; Order</th>
+                    <th>Description</th>
+                    <th>Articles</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="cat-tbody">
+                  <tr><td colspan="6" class="admin-empty-text">Loading categories...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- VIEW 7: PHASE 2C MODULE 3 - DYNAMIC PORTRAIT GALLERY (SUPER ADMIN ONLY) -->
+        <div id="view-portraits" class="admin-view" hidden>
+          <div class="admin-toolbar">
+            <div>
+              <h1 class="admin-page-title">Dynamic Portrait Gallery</h1>
+              <p class="admin-page-subtitle">
+                Super Admin only: upload portraits to private <code>portraits-staging</code>, preview, and publish via trusted Edge Function <code>approve-portrait</code>. Completely separate from the original NEWS9 masthead banner.
+              </p>
+            </div>
+            <div class="admin-toolbar__actions">
+              <button id="pt-add-btn" class="admin-btn-primary" type="button">+ Upload Portrait</button>
+              <button id="pt-refresh-btn" class="admin-btn-outline" type="button">Reload Portraits</button>
+            </div>
+          </div>
+
+          <section class="admin-panel" aria-label="Portraits Filters and Gallery">
+            <div class="admin-filters">
+              <div class="admin-field">
+                <label class="admin-label" for="pt-search">Search (Name / Caption / Alt)</label>
+                <input id="pt-search" class="admin-input" type="search" placeholder="Search portraits..." />
+              </div>
+              <div class="admin-field">
+                <label class="admin-label" for="pt-filter-status">Approval &amp; Status</label>
+                <select id="pt-filter-status" class="admin-select">
+                  <option value="all">All Portraits</option>
+                  <option value="published">Approved &amp; Active (Public)</option>
+                  <option value="pending">Pending Approval (Staging)</option>
+                  <option value="inactive">Inactive</option>
+                </select>
+              </div>
+            </div>
+            <div id="pt-count-bar" class="admin-count-bar">Loading portraits...</div>
+            <div id="pt-grid" class="admin-media-library-grid">
+              <p class="admin-empty-text">Loading portraits...</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- VIEW 8: PHASE 2C MODULE 4 - IMMUTABLE AUDIT LOGS VIEWER (SUPER ADMIN ONLY) -->
+        <div id="view-audit" class="admin-view" hidden>
+          <div class="admin-toolbar">
+            <div>
+              <h1 class="admin-page-title">Immutable Audit Logs</h1>
+              <p class="admin-page-subtitle">
+                Super Admin read-only security and editorial trail from <code>public.audit_logs</code> (append-only; edit &amp; delete disabled by database triggers).
+              </p>
+            </div>
+            <div class="admin-toolbar__actions">
+              <button id="al-refresh-btn" class="admin-btn-outline" type="button">Reload Logs</button>
+            </div>
+          </div>
+
+          <section class="admin-panel" aria-label="Audit Logs Filters">
+            <div class="admin-filters">
+              <div class="admin-field">
+                <label class="admin-label" for="al-search">Search (Actor / Record ID / Details)</label>
+                <input id="al-search" class="admin-input" type="search" placeholder="Search logs..." />
+              </div>
+              <div class="admin-field">
+                <label class="admin-label" for="al-filter-table">Table (Entity)</label>
+                <select id="al-filter-table" class="admin-select">
+                  <option value="all">All Tables</option>
+                  <option value="articles">articles</option>
+                  <option value="article_media">article_media</option>
+                  <option value="categories">categories</option>
+                  <option value="user_profiles">user_profiles</option>
+                  <option value="reporter_profiles">reporter_profiles</option>
+                  <option value="portraits">portraits</option>
+                </select>
+              </div>
+              <div class="admin-field">
+                <label class="admin-label" for="al-filter-action">Action</label>
+                <select id="al-filter-action" class="admin-select">
+                  <option value="all">All Actions</option>
+                  <option value="INSERT">INSERT</option>
+                  <option value="UPDATE">UPDATE</option>
+                  <option value="DELETE">DELETE</option>
+                </select>
+              </div>
+              <div class="admin-field">
+                <label class="admin-label" for="al-date-from">From Date</label>
+                <input id="al-date-from" class="admin-input" type="date" />
+              </div>
+              <div class="admin-field">
+                <label class="admin-label" for="al-date-to">To Date</label>
+                <input id="al-date-to" class="admin-input" type="date" />
+              </div>
+            </div>
+
+            <div class="admin-filters-bar" style="padding: 0 14px 10px;">
+              <span id="al-count-bar" class="admin-count-bar" style="padding:0;border:0;">Loading audit logs...</span>
+              <button id="al-clear-btn" class="admin-mini-btn" type="button">Clear Filters</button>
+            </div>
+
+            <div id="al-error-box" class="admin-alert" role="alert" hidden style="margin: 0 14px 12px;"></div>
+
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Actor &amp; Role</th>
+                    <th>Action</th>
+                    <th>Table &amp; Record</th>
+                    <th>Summary</th>
+                    <th>Inspect</th>
+                  </tr>
+                </thead>
+                <tbody id="al-tbody">
+                  <tr><td colspan="6" class="admin-empty-text">Loading audit logs...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="admin-pagination">
+              <button id="al-prev-btn" class="admin-mini-btn" type="button">← Previous</button>
+              <span id="al-page-info" class="admin-ml-card__meta">Page 1</span>
+              <button id="al-next-btn" class="admin-mini-btn" type="button">Next →</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- USER / REPORTER CREATE & EDIT MODAL -->
+  <div id="admin-user-modal" class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="user-modal-title" hidden>
+    <div class="admin-modal__dialog">
+      <div class="admin-modal__head">
+        <h2 id="user-modal-title" class="admin-modal__title">Create Reporter / User</h2>
+        <button id="user-modal-close" class="admin-modal__close" type="button" aria-label="Close user modal">&times;</button>
+      </div>
+      <div class="admin-modal__body">
+        <div id="um-modal-alert" class="admin-alert" role="alert" hidden></div>
+        <form id="um-user-form" class="admin-form" novalidate>
+          <input id="um-id" type="hidden" />
+          <div class="admin-form-grid admin-form-grid--2">
+            <div class="admin-field">
+              <label class="admin-label" for="um-full-name">Full Name *</label>
+              <input id="um-full-name" class="admin-input" type="text" required placeholder="Reporter / Editor full name" />
+            </div>
+            <div class="admin-field">
+              <label class="admin-label" for="um-email">Email *</label>
+              <input id="um-email" class="admin-input" type="email" required placeholder="user@news9.example" />
+            </div>
+          </div>
+
+          <div id="um-password-wrap" class="admin-field">
+            <label class="admin-label" for="um-password">Initial Login Password * (min 8 chars — never stored in frontend)</label>
+            <input id="um-password" class="admin-input" type="password" autocomplete="new-password" minlength="8" placeholder="Enter temporary password to share securely" />
+          </div>
+
+          <div class="admin-form-grid admin-form-grid--2">
+            <div class="admin-field">
+              <label class="admin-label" for="um-role">Role *</label>
+              <select id="um-role" class="admin-select">
+                <option value="reporter">Reporter</option>
+                <option value="editor">Editor</option>
+                <option value="super_admin">Super Admin</option>
+              </select>
+            </div>
+            <div class="admin-field">
+              <label class="admin-label">Account Access</label>
+              <label class="admin-check-label" style="margin-top:6px;">
+                <input id="um-is-active" type="checkbox" checked />
+                <span>Account Active (can sign in)</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="um-reporter-fields" class="admin-reporter-box">
+            <p class="admin-reporter-box__title">Reporter Profile Details (<code>reporter_profiles</code>)</p>
+            <div class="admin-form-grid admin-form-grid--2">
+              <div class="admin-field">
+                <label class="admin-label" for="um-phone">Phone</label>
+                <input id="um-phone" class="admin-input" type="tel" placeholder="+91 98XXXXXXXX" />
+              </div>
+              <div class="admin-field">
+                <label class="admin-label" for="um-region">Location / Region</label>
+                <input id="um-region" class="admin-input" type="text" placeholder="e.g. गोरखपुर / लखनऊ" />
+              </div>
+            </div>
+            <div class="admin-form-grid admin-form-grid--2">
+              <div class="admin-field">
+                <label class="admin-label" for="um-press-id">Press ID</label>
+                <input id="um-press-id" class="admin-input" type="text" placeholder="e.g. NEWS9-GKP-01" />
+              </div>
+              <div class="admin-field">
+                <label class="admin-label" for="um-beat">Beat</label>
+                <input id="um-beat" class="admin-input" type="text" placeholder="e.g. Politics, Crime, Sports" />
+              </div>
+            </div>
+            <label class="admin-check-label">
+              <input id="um-is-verified" type="checkbox" />
+              <span>Verified Reporter (<code>is_verified</code>)</span>
+            </label>
+          </div>
+
+          <div class="admin-form-actions">
+            <button id="um-save-btn" class="admin-btn-primary" type="submit">Save User</button>
+            <button id="um-cancel-btn" class="admin-btn-outline" type="button">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTRAIT UPLOAD / EDIT MODAL (SUPER ADMIN ONLY) -->
+  <div id="admin-portrait-modal" class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="pt-modal-title" hidden>
+    <div class="admin-modal__dialog">
+      <div class="admin-modal__head">
+        <h2 id="pt-modal-title" class="admin-modal__title">Upload Portrait to Staging</h2>
+        <button id="pt-modal-close" class="admin-modal__close" type="button" aria-label="Close portrait modal">&times;</button>
+      </div>
+      <div class="admin-modal__body">
+        <div id="pt-modal-alert" class="admin-alert" role="alert" hidden></div>
+        <form id="pt-form" class="admin-form" novalidate>
+          <input id="pt-id" type="hidden" />
+          <div class="admin-form-grid admin-form-grid--2">
+            <div class="admin-field">
+              <label class="admin-label" for="pt-name">Name *</label>
+              <input id="pt-name" class="admin-input" type="text" required placeholder="e.g. डॉ. राजेश शर्मा" />
+            </div>
+            <div class="admin-field">
+              <label class="admin-label" for="pt-order">Display Order *</label>
+              <input id="pt-order" class="admin-input" type="number" min="0" step="1" value="1" required />
+            </div>
+          </div>
+
+          <div class="admin-field">
+            <label class="admin-label" for="pt-caption">Designation / Caption</label>
+            <input id="pt-caption" class="admin-input" type="text" placeholder="e.g. मुख्य संपादक / वरिष्ठ पत्रकार" />
+          </div>
+
+          <div class="admin-field">
+            <label class="admin-label" for="pt-alt">Alt Text (Accessibility) *</label>
+            <input id="pt-alt" class="admin-input" type="text" required placeholder="e.g. Portrait of Dr. Rajesh Sharma" />
+          </div>
+
+          <div class="admin-field">
+            <label class="admin-label" for="pt-file">Portrait Image (JPEG, PNG, WebP — max 5 MB; uploaded to private staging)</label>
+            <input id="pt-file" class="admin-input" type="file" accept="image/jpeg,image/png,image/webp" />
+          </div>
+
+          <div id="pt-preview-wrap" class="admin-pt-preview" hidden>
+            <img id="pt-preview-img" class="admin-pt-preview__img" src="" alt="Staging portrait preview" />
+            <span id="pt-preview-note" class="admin-field-hint"></span>
+          </div>
+
+          <div id="pt-upload-progress" class="admin-upload-progress" hidden>
+            <div class="admin-upload-progress__bar">
+              <div id="pt-upload-progress-fill" class="admin-upload-progress__fill" style="width: 0%;"></div>
+            </div>
+            <span id="pt-upload-progress-text" class="admin-upload-progress__text">Uploading 0%</span>
+          </div>
+
+          <label class="admin-check-label">
+            <input id="pt-is-active" type="checkbox" checked />
+            <span>Active (visible on Public Website once approved)</span>
+          </label>
+
+          <div class="admin-form-actions">
+            <button id="pt-save-btn" class="admin-btn-primary" type="submit">Save to Staging</button>
+            <button id="pt-cancel-btn" class="admin-btn-outline" type="button">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORY CREATE / EDIT MODAL -->
+  <div id="admin-category-modal" class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="cat-modal-title" hidden>
+    <div class="admin-modal__dialog">
+      <div class="admin-modal__head">
+        <h2 id="cat-modal-title" class="admin-modal__title">Add Category</h2>
+        <button id="cat-modal-close" class="admin-modal__close" type="button" aria-label="Close category modal">&times;</button>
+      </div>
+      <div class="admin-modal__body">
+        <div id="cat-modal-alert" class="admin-alert" role="alert" hidden></div>
+        <form id="cat-form" class="admin-form" novalidate>
+          <input id="cat-id" type="hidden" />
+          <div class="admin-form-grid admin-form-grid--2">
+            <div class="admin-field">
+              <label class="admin-label" for="cat-label">Category Name (Hindi / Display Label) *</label>
+              <input id="cat-label" class="admin-input" type="text" required placeholder="e.g. शिक्षा" />
+            </div>
+            <div class="admin-field">
+              <label class="admin-label" for="cat-slug">URL Slug (lowercase, a-z, 0-9, -) *</label>
+              <input id="cat-slug" class="admin-input" type="text" required placeholder="e.g. education" />
+            </div>
+          </div>
+
+          <div class="admin-form-grid admin-form-grid--2">
+            <div class="admin-field">
+              <label class="admin-label" for="cat-title">Page Title *</label>
+              <input id="cat-title" class="admin-input" type="text" required placeholder="e.g. शिक्षा समाचार" />
+            </div>
+            <div class="admin-field">
+              <label class="admin-label" for="cat-order">Display Order *</label>
+              <input id="cat-order" class="admin-input" type="number" min="0" step="1" value="10" required />
+            </div>
+          </div>
+
+          <div class="admin-field">
+            <label class="admin-label" for="cat-intro">Description / Intro</label>
+            <textarea id="cat-intro" class="admin-textarea" placeholder="श्रेणी का संक्षिप्त विवरण..."></textarea>
+          </div>
+
+          <div class="admin-checks-row">
+            <label class="admin-check-label">
+              <input id="cat-is-active" type="checkbox" checked />
+              <span>Active (visible on Public Website &amp; Article Form)</span>
+            </label>
+            <label class="admin-check-label">
+              <input id="cat-is-video" type="checkbox" />
+              <span>Video Category</span>
+            </label>
+          </div>
+
+          <div class="admin-form-actions">
+            <button id="cat-save-btn" class="admin-btn-primary" type="submit">Save Category</button>
+            <button id="cat-cancel-btn" class="admin-btn-outline" type="button">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARTICLE DETAIL MODAL -->
+  <div id="admin-detail-modal" class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" hidden>
+    <div class="admin-modal__dialog">
+      <div class="admin-modal__head">
+        <h2 id="detail-modal-title" class="admin-modal__title">Article Details</h2>
+        <button id="detail-modal-close" class="admin-modal__close" type="button" aria-label="Close article details">&times;</button>
+      </div>
+      <div id="detail-modal-body" class="admin-modal__body"></div>
+    </div>
+  </div>
+
+  <footer class="admin-portal-footer">
+    &copy; NEWS9 &ndash; THE VOICE OF TRUTH | Authorized Admin Dashboard
+  </footer>
+
+  <script src="js/supabase-config.example.js"></script>
+  <script src="js/supabase-config.local.js"></script>
+  <script src="js/supabase-client.js?v=20261223g"></script>
+  <script src="js/admin-dashboard.js?v=20261223g"></script>
+</body>
+</html>

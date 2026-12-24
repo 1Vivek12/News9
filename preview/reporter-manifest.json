@@ -1,0 +1,19 @@
+{
+  "name": "NEWS9 Reporter Portal",
+  "short_name": "NEWS9 Reporter",
+  "description": "NEWS9 – THE VOICE OF TRUTH | Authorized Reporter Newsroom Portal",
+  "start_url": "reporter-login.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#0a1e42",
+  "icons": [
+    {
+      "src": "../public/assets/brand/news9-logo.png",
+      "sizes": "1536x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0a1e42" />
+  <link rel="manifest" href="reporter-manifest.json" />
+  <title>Reporter Login | NEWS9 – THE VOICE OF TRUTH</title>
+  <link rel="stylesheet" href="news9-admin.css" />
+</head>
+<body>
+  <header class="admin-topbar" role="banner">
+    <div class="admin-topbar__inner">
+      <div class="admin-topbar__brand">
+        <div class="admin-topbar__logo-box">
+          <div class="admin-logo-frame">
+            <img
+              class="admin-logo-frame__img"
+              src="../public/assets/brand/news9-logo.png"
+              alt="NEWS9 – THE VOICE OF TRUTH"
+              width="1536"
+              height="1024"
+              loading="eager"
+              decoding="sync"
+            />
+          </div>
+        </div>
+        <div class="admin-topbar__meta">
+          <p class="admin-topbar__title">NEWS9 REPORTER PORTAL</p>
+          <p class="admin-topbar__tagline">THE VOICE OF TRUTH</p>
+        </div>
+      </div>
+
+      <div class="admin-topbar__actions">
+        <a class="admin-link-btn" href="news9-homepage.html">Back to Public Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-login-main" id="main-content">
+    <section class="admin-login-card" aria-labelledby="reporter-login-heading">
+      <div class="admin-login-logo-wrap">
+        <div class="admin-logo-frame">
+          <img
+            class="admin-logo-frame__img"
+            src="../public/assets/brand/news9-logo.png"
+            alt="NEWS9 – THE VOICE OF TRUTH"
+            width="1536"
+            height="1024"
+            loading="eager"
+            decoding="sync"
+          />
+        </div>
+      </div>
+
+      <div class="admin-login-header">
+        <span class="admin-login-kicker">Authorized Reporters Only</span>
+        <h1 id="reporter-login-heading" class="admin-login-title">Reporter Portal Sign In</h1>
+        <p class="admin-login-sub">
+          Active <strong>Reporter</strong> accounts with a valid reporter profile only.
+        </p>
+      </div>
+
+      <div
+        id="reporter-login-alert"
+        class="admin-alert admin-alert--error"
+        role="alert"
+        aria-live="assertive"
+        hidden
+      ></div>
+
+      <div
+        id="reporter-login-info"
+        class="admin-alert admin-alert--info"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+
+      <form id="reporter-login-form" novalidate autocomplete="on">
+        <div class="admin-field">
+          <label class="admin-label" for="reporter-email">Email Address</label>
+          <input
+            id="reporter-email"
+            class="admin-input"
+            name="email"
+            type="email"
+            inputmode="email"
+            autocomplete="username"
+            required
+            placeholder="reporter@example.com"
+          />
+        </div>
+
+        <div class="admin-field">
+          <label class="admin-label" for="reporter-password">Password</label>
+          <div class="admin-input-wrap">
+            <input
+              id="reporter-password"
+              class="admin-input admin-input--password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+              placeholder="Enter your password"
+            />
+            <button
+              id="reporter-pw-toggle"
+              class="admin-pw-toggle"
+              type="button"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              Show
+            </button>
+          </div>
+        </div>
+
+        <button id="reporter-login-submit" class="admin-submit-btn" type="submit">
+          Sign In to Reporter Portal
+        </button>
+      </form>
+
+      <div class="admin-login-footer">
+        <span>Secured by Supabase Auth &amp; RLS</span>
+        <a href="news9-homepage.html">NEWS9 Public Site &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="admin-portal-footer">
+    &copy; NEWS9 &ndash; THE VOICE OF TRUTH | Authorized Reporter Access Only
+  </footer>
+
+  <script src="js/supabase-config.example.js"></script>
+  <script src="js/supabase-config.local.js"></script>
+  <script src="js/supabase-client.js?v=20261224a"></script>
+  <script src="js/reporter-login.js?v=20261224a"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("reporter-sw.js").catch(function () {});
+    }
+  </script>
+</body>
+</html>

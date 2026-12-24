@@ -9,7 +9,9 @@
   "use strict";
 
   const PAGE_BATCH = 2; // Initial non-featured cards shown, +2 per click
-  const data = window.NEWS9_DATA;
+  function getData() {
+    return window.NEWS9_DATA;
+  }
 
   const bcCurrent = document.getElementById("bc-current");
   const heroTitle = document.getElementById("news9-cat-title");
@@ -89,7 +91,9 @@
     const body = el("div", "news9-card__body");
     const meta = el("div", "news9-meta");
     meta.appendChild(el("span", "news9-kicker", item.kicker || item.category || "NEWS9"));
-    meta.appendChild(el("span", "news9-sample-tag", "DEMO"));
+    if (item.isSample !== false) {
+      meta.appendChild(el("span", "news9-sample-tag", "DEMO"));
+    }
     body.appendChild(meta);
     body.appendChild(el("h3", "news9-card__title", item.title || "डेमो शीर्षक"));
     body.appendChild(el("p", "news9-card__summary", item.summary || ""));
@@ -103,6 +107,8 @@
   }
 
   function renderSidebar(currentCatSlug) {
+    const data = getData();
+    if (!data) return;
     if (latestSidebar) {
       latestSidebar.textContent = "";
       data.getLatestArticles("", 5).forEach(function (item) {
@@ -122,7 +128,9 @@
         link.href = "news9-article.html?slug=" + encodeURIComponent(item.slug);
         const meta = el("div", "news9-meta");
         meta.appendChild(el("span", "news9-kicker", item.kicker || item.category || "NEWS9"));
-        meta.appendChild(el("span", "news9-sample-tag", "DEMO"));
+        if (item.isSample !== false) {
+          meta.appendChild(el("span", "news9-sample-tag", "DEMO"));
+        }
         link.appendChild(meta);
         link.appendChild(el("h3", "news9-side-latest-title", item.title || "डेमो शीर्षक"));
         textWrap.appendChild(link);
@@ -148,6 +156,7 @@
   }
 
   function renderUnknown(catSlug) {
+    const data = getData();
     document.title = "श्रेणी नहीं मिली | NEWS9 – THE VOICE OF TRUTH";
     if (bcCurrent) bcCurrent.textContent = "श्रेणी नहीं मिली";
     if (heroTitle) heroTitle.textContent = "श्रेणी नहीं मिली";
@@ -171,6 +180,7 @@
   }
 
   function renderCategory() {
+    const data = getData();
     if (!data) return;
     const params = new URLSearchParams(window.location.search);
     const catSlug = params.get("cat") || "gorakhpur";
@@ -231,14 +241,22 @@
       bodyLink.href = "news9-article.html?slug=" + encodeURIComponent(featured.slug);
       const meta = el("div", "news9-meta");
       meta.appendChild(el("span", "news9-kicker", featured.kicker));
-      meta.appendChild(el("span", "news9-demo-pill news9-demo-pill--red", "FEATURED DEMO"));
+      if (featured.isSample !== false) {
+        meta.appendChild(el("span", "news9-demo-pill news9-demo-pill--red", "FEATURED DEMO"));
+      } else if (featured.featured) {
+        meta.appendChild(el("span", "news9-demo-pill news9-demo-pill--red", "प्रमुख समाचार"));
+      }
       bodyLink.appendChild(meta);
-      bodyLink.appendChild(el("h2", "news9-cat-featured__title", featured.headline));
+      bodyLink.appendChild(el("h2", "news9-cat-featured__title", featured.headline || featured.title));
       bodyLink.appendChild(el("p", "news9-card__summary", featured.summary));
       body.appendChild(bodyLink);
       const footer = el("div", "news9-card__footer");
-      footer.appendChild(el("span", "news9-time", featured.publishedAt));
-      footer.appendChild(el("span", "news9-sample-tag", featured.author));
+      footer.appendChild(el("span", "news9-time", featured.publishedAt || featured.date));
+      if (featured.isSample !== false) {
+        footer.appendChild(el("span", "news9-sample-tag", featured.author));
+      } else {
+        footer.appendChild(el("span", "news9-time", featured.author));
+      }
       body.appendChild(footer);
 
       fCard.append(mediaLink, body);
@@ -292,5 +310,9 @@
     renderSidebar(category.slug);
   }
 
-  renderCategory();
+  if (window.NEWS9_DATA_READY && typeof window.NEWS9_DATA_READY.then === "function") {
+    window.NEWS9_DATA_READY.then(renderCategory, renderCategory);
+  } else {
+    renderCategory();
+  }
 })();

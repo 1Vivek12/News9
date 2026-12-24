@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0a1e42" />
+  <link rel="manifest" href="reporter-manifest.json" />
+  <title>Reporter Dashboard | NEWS9 – THE VOICE OF TRUTH</title>
+  <link rel="stylesheet" href="news9-admin.css" />
+</head>
+<body>
+  <header class="admin-topbar" role="banner">
+    <div class="admin-topbar__inner">
+      <div class="admin-topbar__brand">
+        <button
+          id="rep-sidebar-toggle"
+          class="admin-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="rep-sidebar"
+          aria-label="Open navigation menu"
+          hidden
+        >
+          <span class="admin-menu-btn__bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span>Menu</span>
+        </button>
+
+        <div class="admin-topbar__logo-box">
+          <div class="admin-logo-frame">
+            <img
+              class="admin-logo-frame__img"
+              src="../public/assets/brand/news9-logo.png"
+              alt="NEWS9 – THE VOICE OF TRUTH"
+              width="1536"
+              height="1024"
+              loading="eager"
+              decoding="sync"
+            />
+          </div>
+        </div>
+        <div class="admin-topbar__meta">
+          <p class="admin-topbar__title">NEWS9 REPORTER PORTAL</p>
+          <p class="admin-topbar__tagline">THE VOICE OF TRUTH</p>
+        </div>
+      </div>
+
+      <div class="admin-topbar__actions">
+        <a class="admin-link-btn" href="news9-homepage.html">Public Portal</a>
+        <button id="rep-logout-btn" class="admin-logout-btn" type="button" hidden>
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="rep-auth-gate-wrap" class="admin-auth-gate-wrap">
+    <main class="admin-auth-gate" role="status" aria-live="polite">
+      <div class="admin-spinner" aria-hidden="true"></div>
+      <p>Verifying Reporter credentials with Supabase...</p>
+    </main>
+  </div>
+
+  <div id="rep-sidebar-backdrop" class="admin-sidebar-backdrop" hidden></div>
+
+  <div id="rep-shell" class="admin-shell" hidden>
+    <aside id="rep-sidebar" class="admin-sidebar" aria-label="Reporter Navigation">
+      <div class="admin-sidebar__head">
+        <p class="admin-sidebar__head-title">NEWS9 REPORTER</p>
+        <button
+          id="rep-sidebar-close"
+          class="admin-sidebar__close"
+          type="button"
+          aria-label="Close navigation menu"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="admin-sidebar__group">
+        <p class="admin-sidebar__label">Workspace</p>
+        <ul class="admin-nav-list">
+          <li class="admin-nav-item">
+            <button class="admin-nav-link is-active" type="button" data-rep-section="overview">
+              <span>Dashboard Overview</span>
+              <span class="admin-nav-pill admin-nav-pill--red">Live</span>
+            </button>
+          </li>
+          <li class="admin-nav-item">
+            <button class="admin-nav-link" type="button" data-rep-section="submit">
+              <span>Submit News</span>
+            </button>
+          </li>
+          <li class="admin-nav-item">
+            <button class="admin-nav-link" type="button" data-rep-section="my-articles">
+              <span>My Articles</span>
+            </button>
+          </li>
+          <li class="admin-nav-item">
+            <button class="admin-nav-link" type="button" data-rep-section="profile">
+              <span>My Profile</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="admin-sidebar__footer">
+        <strong>Phase 3C:</strong> Photos &amp; External Video
+      </div>
+    </aside>
+
+    <main class="admin-workspace" id="main-content">
+      <div class="admin-workspace__inner">
+        <div id="rep-dash-alert" class="admin-alert admin-alert--error" role="alert" hidden></div>
+        <div id="rep-dash-info" class="admin-alert admin-alert--info" role="status" hidden></div>
+
+        <!-- VIEW 1: DASHBOARD OVERVIEW -->
+        <div id="rep-view-overview" class="admin-view">
+          <section class="admin-welcome" aria-label="Reporter Session Summary">
+            <div class="admin-welcome__text">
+              <span id="rep-role-badge" class="admin-role-badge">Reporter</span>
+              <h1 class="admin-welcome__title">
+                Welcome, <span id="rep-user-name">&mdash;</span>
+              </h1>
+              <p class="admin-welcome__sub">
+                Signed in as <strong id="rep-user-email">&mdash;</strong> &middot;
+                Protected by Supabase Auth &amp; Row Level Security.
+              </p>
+            </div>
+            <div class="admin-welcome__actions">
+              <span id="rep-status-pill" class="admin-badge admin-badge--published">ACTIVE</span>
+              <span id="rep-verified-pill" class="admin-badge admin-badge--draft">UNVERIFIED</span>
+            </div>
+          </section>
+
+          <section aria-label="Reporter Identity Summary">
+            <div class="admin-grid">
+              <article class="admin-card">
+                <span class="admin-card__tag">Press Credentials</span>
+                <h2 class="admin-card__title" id="rep-ov-press-id">&mdash;</h2>
+                <p class="admin-card__desc">
+                  Assigned Press ID (managed by Super Admin only).
+                </p>
+              </article>
+
+              <article class="admin-card">
+                <span class="admin-card__tag">Location / Region</span>
+                <h2 class="admin-card__title" id="rep-ov-region">&mdash;</h2>
+                <p class="admin-card__desc" id="rep-ov-beat">Beat: &mdash;</p>
+              </article>
+
+              <article class="admin-card">
+                <span class="admin-card__tag">Contact</span>
+                <h2 class="admin-card__title" id="rep-ov-phone">&mdash;</h2>
+                <p class="admin-card__desc">
+                  Verified contact number in <code>reporter_profiles</code>.
+                </p>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <!-- VIEW 2: PHASE 3B - SUBMIT NEWS -->
+        <div id="rep-view-submit" class="admin-view" hidden>
+          <div class="admin-toolbar">
+            <div>
+              <h1 id="rep-ed-heading" class="admin-page-title">Submit News</h1>
+              <p id="rep-ed-subheading" class="admin-page-subtitle">
+                Save as Draft or Submit for Editorial Review. Reporters cannot publish directly.
+              </p>
+            </div>
+            <div class="admin-toolbar__actions">
+              <button id="rep-ed-back-btn" class="admin-btn-outline" type="button">&larr; My Articles</button>
+            </div>
+          </div>
+
+          <section class="admin-panel" aria-label="Reporter News Submission Form">
+            <form id="rep-article-form" class="admin-form" novalidate style="padding:16px;">
+              <input id="rep-ed-id" type="hidden" />
+
+              <div id="rep-ed-rej-banner" class="admin-alert admin-alert--error" role="status" hidden></div>
+
+              <div class="admin-field">
+                <label class="admin-label" for="rep-ed-title">Headline (Hindi / Title) *</label>
+                <input id="rep-ed-title" class="admin-input" type="text" required placeholder="समाचार का स्पष्ट शीर्षक लिखें..." />
+              </div>
+
+              <div class="admin-form-grid admin-form-grid--2">
+                <div class="admin-field">
+                  <label class="admin-label" for="rep-ed-slug">URL Slug (lowercase, hyphenated) *</label>
+                  <input id="rep-ed-slug" class="admin-input" type="text" required placeholder="e.g. gorakhpur-local-update-1" />
+                  <span class="admin-field-hint">Auto-generated from headline; must be unique and lowercase.</span>
+                </div>
+
+                <div class="admin-field">
+                  <label class="admin-label" for="rep-ed-category">Category *</label>
+                  <select id="rep-ed-category" class="admin-select" required>
+                    <option value="">Select Category</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="admin-field">
+                <label class="admin-label" for="rep-ed-kicker">Location / Kicker *</label>
+                <input id="rep-ed-kicker" class="admin-input" type="text" required placeholder="उदा. गोरखपुर / लखनऊ / नई दिल्ली" />
+                <span class="admin-field-hint">Stored in <code>articles.kicker</code>.</span>
+              </div>
+
+              <div class="admin-field">
+                <label class="admin-label" for="rep-ed-summary">Summary / Deck *</label>
+                <textarea id="rep-ed-summary" class="admin-textarea" required placeholder="समाचार का 1-2 वाक्य का संक्षिप्त सारांश..."></textarea>
+              </div>
+
+              <div class="admin-field">
+                <label class="admin-label" for="rep-ed-content">Full News Content (separate paragraphs with a blank line) *</label>
+                <textarea id="rep-ed-content" class="admin-textarea admin-textarea--tall" required placeholder="पूरा समाचार यहाँ लिखें...&#10;&#10;नया पैराग्राफ शुरू करने के लिए एक खाली पंक्ति छोड़ें।"></textarea>
+              </div>
+
+              <!-- Phase 3C: Multiple Photos Upload & External Video URL -->
+              <section id="rep-media-panel" class="admin-media-panel" aria-label="Article Photos and Video">
+                <div class="admin-media-panel__head">
+                  <div>
+                    <h3 class="admin-media-panel__title">Photos &amp; External Video</h3>
+                    <p class="admin-field-hint">
+                      Photos: JPEG, PNG, WebP (max 10 MB each, uploaded to your folder in <code>news-images</code>).
+                      Direct video file upload is restricted to Editors/Super Admin; you can attach an External Video URL below.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="admin-media-actions">
+                  <label class="admin-btn-secondary admin-file-btn" for="rep-image-input">
+                    + Select / Gallery Images
+                  </label>
+                  <input id="rep-image-input" class="admin-sr-input" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+
+                  <label class="admin-btn-outline admin-file-btn" for="rep-camera-input">
+                    Camera Upload (Mobile)
+                  </label>
+                  <input id="rep-camera-input" class="admin-sr-input" type="file" accept="image/*" capture="environment" />
+                </div>
+
+                <div id="rep-upload-progress" class="admin-upload-progress" hidden>
+                  <div class="admin-upload-progress__bar">
+                    <div id="rep-upload-progress-fill" class="admin-upload-progress__fill" style="width: 0%;"></div>
+                  </div>
+                  <span id="rep-upload-progress-text" class="admin-upload-progress__text">Uploading 0%</span>
+                </div>
+
+                <div id="rep-media-error" class="admin-alert" role="alert" hidden></div>
+
+                <div id="rep-media-gallery" class="admin-media-gallery">
+                  <p class="admin-empty-text">No images attached yet. Upload from gallery or camera above.</p>
+                </div>
+
+                <div class="admin-form-grid admin-form-grid--2" style="margin-top: 14px;">
+                  <div class="admin-field">
+                    <label class="admin-label" for="rep-video-url">External Video URL (YouTube / MP4 — optional)</label>
+                    <input id="rep-video-url" class="admin-input" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+                  </div>
+                  <div class="admin-field">
+                    <label class="admin-label" for="rep-video-duration">Video Duration (MM:SS)</label>
+                    <input id="rep-video-duration" class="admin-input" type="text" placeholder="e.g. 02:30" />
+                  </div>
+                </div>
+              </section>
+
+              <div class="admin-form-actions">
+                <button id="rep-btn-draft" class="admin-btn-outline" type="button" data-rep-status="draft">Save as Draft</button>
+                <button id="rep-btn-submit" class="admin-btn-primary" type="button" data-rep-status="pending_review">Submit for Review</button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <!-- VIEW 3: PHASE 3B - MY ARTICLES -->
+        <div id="rep-view-articles" class="admin-view" hidden>
+          <div class="admin-toolbar">
+            <div>
+              <h1 class="admin-page-title">My Articles</h1>
+              <p class="admin-page-subtitle">
+                Your own submissions only. You can edit <strong>Draft</strong> and <strong>Rejected</strong> articles; Pending, Approved, and Published articles are read-only.
+              </p>
+            </div>
+            <div class="admin-toolbar__actions">
+              <button id="rep-new-btn" class="admin-btn-primary" type="button">+ Submit News</button>
+              <button id="rep-refresh-btn" class="admin-btn-outline" type="button">Reload</button>
+            </div>
+          </div>
+
+          <div class="admin-tabs" role="tablist" aria-label="My Articles Status Tabs">
+            <button class="admin-tab is-active" type="button" role="tab" aria-selected="true" data-rep-tab="all">All</button>
+            <button class="admin-tab" type="button" role="tab" aria-selected="false" data-rep-tab="draft">Draft</button>
+            <button class="admin-tab" type="button" role="tab" aria-selected="false" data-rep-tab="pending_review">Pending Review</button>
+            <button class="admin-tab" type="button" role="tab" aria-selected="false" data-rep-tab="approved">Approved</button>
+            <button class="admin-tab" type="button" role="tab" aria-selected="false" data-rep-tab="published">Published</button>
+            <button class="admin-tab" type="button" role="tab" aria-selected="false" data-rep-tab="rejected">Rejected</button>
+          </div>
+
+          <section class="admin-panel" aria-label="My Articles List">
+            <div id="rep-articles-count" class="admin-count-bar">Loading your articles...</div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Headline &amp; Slug</th>
+                    <th>Category</th>
+                    <th>Submitted</th>
+                    <th>Status &amp; Note</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="rep-articles-tbody">
+                  <tr><td colspan="5" class="admin-empty-text">Loading your articles...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- VIEW 4: MY PROFILE (Read-only Identity & Account Status) -->
+        <div id="rep-view-profile" class="admin-view" hidden>
+          <div class="admin-toolbar">
+            <div>
+              <h1 class="admin-page-title">My Profile</h1>
+              <p class="admin-page-subtitle">
+                Read-only view of your account and press credentials. Role, Active status, Verification status, and Press ID can only be changed by a Super Admin.
+              </p>
+            </div>
+          </div>
+
+          <section class="admin-panel" aria-label="Reporter Profile Details">
+            <div class="admin-detail-meta" style="padding:16px;">
+              <div><strong>Name:</strong> <span id="prof-name">&mdash;</span></div>
+              <div><strong>Email:</strong> <span id="prof-email">&mdash;</span></div>
+              <div><strong>Phone:</strong> <span id="prof-phone">&mdash;</span></div>
+              <div><strong>Location / Region:</strong> <span id="prof-region">&mdash;</span></div>
+              <div><strong>Press ID:</strong> <span id="prof-press-id">&mdash;</span></div>
+              <div><strong>Beat:</strong> <span id="prof-beat">&mdash;</span></div>
+              <div><strong>Verification Status:</strong> <span id="prof-verified">&mdash;</span></div>
+              <div><strong>Account Status:</strong> <span id="prof-active">&mdash;</span></div>
+            </div>
+            <p class="admin-field-hint" style="padding:0 16px 16px;">
+              Note: Profile photos are not stored in the current <code>reporter_profiles</code> schema, so no placeholder avatar is shown.
+            </p>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="admin-portal-footer">
+    &copy; NEWS9 &ndash; THE VOICE OF TRUTH | Authorized Reporter Portal
+  </footer>
+
+  <script src="js/supabase-config.example.js"></script>
+  <script src="js/supabase-config.local.js"></script>
+  <script src="js/supabase-client.js?v=20261224c"></script>
+  <script src="js/reporter-dashboard.js?v=20261224c"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("reporter-sw.js").catch(function () {});
+    }
+  </script>
+</body>
+</html>
