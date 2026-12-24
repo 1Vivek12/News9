@@ -1,9 +1,16 @@
 {
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/admin", "destination": "/preview/admin-login.html", "permanent": false },
+    { "source": "/admin-login.html", "destination": "/preview/admin-login.html", "permanent": false },
+    { "source": "/admin-dashboard.html", "destination": "/preview/admin-dashboard.html", "permanent": false },
+    { "source": "/reporter", "destination": "/preview/reporter-login.html", "permanent": false },
+    { "source": "/reporter-login.html", "destination": "/preview/reporter-login.html", "permanent": false },
+    { "source": "/reporter-dashboard.html", "destination": "/preview/reporter-dashboard.html", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/", "destination": "/preview/news9-homepage.html" },
-    { "source": "/admin", "destination": "/preview/admin-login.html" },
-    { "source": "/reporter", "destination": "/preview/reporter-login.html" }
+    { "source": "/favicon.ico", "destination": "/public/assets/brand/news9-logo.png" }
   ],
   "headers": [
     {
